@@ -73,6 +73,9 @@
   }
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver(L => L.forEach(x => { if (x.isIntersecting) { io.unobserve(x.target); vitre(x.target).catch(() => {}); } }), { rootMargin: '1600px 0px' }); document.querySelectorAll('.vitre').forEach(v => io.observe(v)); }
 
+  /* la galerie s'ouvre en grand */
+  const vue = document.getElementById('vue'); if (vue && vue.showModal) { const g = vue.querySelector('img'); document.querySelectorAll('.rangee a').forEach(l => l.addEventListener('click', e => { if (e.ctrlKey || e.metaKey) return; e.preventDefault(); g.src = l.href; g.alt = l.firstElementChild.alt; vue.showModal(); })); vue.addEventListener('click', () => vue.close()); }
+
   /* AEGINS : un mot réveille un souvenir oublié */
   const m = document.getElementById('memoire'); if (m) { const q = m.querySelector('button'), o = m.querySelector('output'); q.addEventListener('click', () => { m.classList.remove('revient'); void m.offsetWidth; m.classList.add('revient'); o.textContent = q.dataset.oui; }); }
 

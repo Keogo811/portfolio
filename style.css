@@ -205,6 +205,18 @@ button.trait{background:none;border:0;cursor:pointer}
 .site+.site{margin-top:clamp(4.5rem,13vh,8rem)}
 .inverse{grid-template-columns:1fr 1.25fr}.inverse>.case{order:2}
 
+/* ---------- galerie : des rangées de même hauteur, sans rien couper ---------- */
+.galerie{display:grid;gap:clamp(2rem,6vh,3.4rem);margin:clamp(3rem,9vh,5rem) 0}
+.rangee h3{font-size:1.9rem;margin-bottom:.6em}
+.rangee>div{display:flex;gap:.7rem}
+.rangee a{flex:calc(var(--r)*10) 1 0;min-width:0;border:2px solid #1b1413;overflow:hidden;cursor:zoom-in}
+.rangee img{width:100%;height:auto;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.rangee a:hover img{transform:scale(1.035)}
+#vue{margin:auto;padding:0;border:0;background:none;max-width:96vw;max-height:96vh}
+#vue::backdrop{background:#0e0b0cee}
+#vue img{max-width:96vw;max-height:88vh;width:auto;height:auto;border:3px solid #efe8da}
+#vue button{display:block;margin:0 0 .5rem auto;background:none;border:0;color:#efe8da;font:1.3rem/1.4 Fell,Georgia,serif;cursor:pointer}
+
 /* ---------- fin ---------- */
 canvas.lycoris{width:100%;height:clamp(170px,24vw,330px);position:relative;pointer-events:none}
 .bref+canvas.lycoris{margin:clamp(1rem,4vh,2.5rem) calc(-1*var(--marge)) 0!important}
@@ -236,6 +248,7 @@ canvas.lycoris.haute{height:clamp(220px,34vw,480px);background:var(--encre)}
   .points{grid-template-columns:repeat(24,1fr)}
   .estampes{grid-template-columns:1fr 1fr}
   .gouts-grille{grid-template-columns:1fr}
+  .rangee>div{flex-wrap:wrap}.rangee a{flex-basis:38%}.rangee img{height:100%;object-fit:cover}
   .parcours li{grid-template-columns:1fr;gap:0}
   .inverse>.case{order:0}
   .planche{--s:2rem;grid-template-columns:repeat(2,1fr);row-gap:0}
