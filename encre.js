@@ -73,6 +73,9 @@
   }
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver(L => L.forEach(x => { if (x.isIntersecting) { io.unobserve(x.target); vitre(x.target).catch(() => {}); } }), { rootMargin: '1600px 0px' }); document.querySelectorAll('.vitre').forEach(v => io.observe(v)); }
 
+  /* AEGINS : un mot réveille un souvenir oublié */
+  const m = document.getElementById('memoire'); if (m) { const q = m.querySelector('button'), o = m.querySelector('output'); q.addEventListener('click', () => { m.classList.remove('revient'); void m.offsetWidth; m.classList.add('revient'); o.textContent = q.dataset.oui; }); }
+
   /* les mots importants se soulignent quand on les lit */
   const lus = new IntersectionObserver(L => L.forEach(x => { if (x.isIntersecting) { lus.unobserve(x.target); x.target.classList.add('lu'); } }), { rootMargin: '0px 0px -18% 0px' }); document.querySelectorAll('mark').forEach(m => lus.observe(m));
 

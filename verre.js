@@ -161,5 +161,5 @@
   addEventListener('resize', refaire); new ResizeObserver(refaire).observe(document.querySelector('main')); taille();
   toile.addEventListener('webglcontextlost', () => { document.documentElement.classList.remove('verre'); toile.remove(); });
   requestAnimationFrame(boucle);
-  if (location.hash.length > 1 && location.hash !== '#haut') addEventListener('load', () => setTimeout(() => aller(location.hash.slice(1), false), 60));
+  if (location.hash.length > 1 && location.hash !== '#haut') addEventListener('load', () => { const id = location.hash.slice(1); let libre = true; for (const n of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(n, () => { libre = false; }, { once: true, passive: true }); for (const t of [60, 700, 1500]) setTimeout(() => libre && aller(id, false), t); });
 })();

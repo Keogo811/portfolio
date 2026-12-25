@@ -23,4 +23,4 @@ Puis ouvrir http://localhost:8000.
 ## Crédits
 
 Textes, histoires, univers et direction : Keogo (Hugo Kingkeomanivong). Code écrit avec Claude.
-Les visuels viennent de mes projets. Polices IM Fell French Canon et Gelasio, sous licence OFL (voir `polices/`).
+Les visuels viennent de mes projets. Les petites gravures (arcs et goûts) sont des dessins originaux faits pour cette page, avec Claude. Polices IM Fell French Canon et Gelasio, sous licence OFL (voir `polices/`).
