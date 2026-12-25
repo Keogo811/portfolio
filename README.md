@@ -1,0 +1,26 @@
+# Keogo
+
+Ma page personnelle : https://keogo811.github.io/portfolio/
+
+Étudiant en intelligence artificielle, développeur full-stack, à Paris. J'écris et je crée des jeux par passion.
+
+## Ce qu'il y a dedans
+
+- `index.html` et `en/index.html` : la page, en français et en anglais
+- `style.css` : la mise en page
+- `encre.js` : le pinceau qui découvre la couleur, les cases qui se peignent, les fleurs, la musique
+- `verre.js` : le miroir brisé et les pétales, en WebGL
+- `images/`, `video/`, `son/`, `polices/`, `cv/`
+
+Aucun framework, aucune bibliothèque, aucune étape de construction. Sans WebGL, ou si le visiteur a demandé moins d'animations, la page se lit normalement, sans la casse.
+
+## La lancer chez soi
+
+    python -m http.server
+
+Puis ouvrir http://localhost:8000.
+
+## Crédits
+
+Textes, histoires, univers et direction : Keogo (Hugo Kingkeomanivong). Code écrit avec Claude.
+Les visuels viennent de mes projets. Polices IM Fell French Canon et Gelasio, sous licence OFL (voir `polices/`).
