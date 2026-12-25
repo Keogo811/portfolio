@@ -262,3 +262,4 @@ canvas.lycoris.haute{height:clamp(220px,34vw,480px);background:var(--encre)}
 @media (min-width:52.01rem) and (max-width:75rem){.gouts-grille{grid-template-columns:1fr 1fr}.bref{grid-template-columns:1.1fr 1fr}.bref dl{grid-template-columns:1fr 1fr}.entites{gap:1.2rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}mark{background-size:100% .30em}}
 @media print{.chemin,#verre,canvas.lycoris{display:none}}
+.rangee .rangee{margin-top:.7rem}
