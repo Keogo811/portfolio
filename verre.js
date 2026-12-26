@@ -58,14 +58,25 @@
    vec3 c=vec3(aC,0.);c.xy+=dir*fendu*(1.-d)*2.5+dir*q*(1.-q*.35)*R.y*(.10+.26*aH.z);c.y+=q*q*R.y*(1.35+.5*aH.w)-sin(q*3.1416)*R.y*.05;c.z=q*(120.+aH.x*560.);
    vec3 w=c+o;if(ombre>.5){w.xy+=vec2(.45,1.)*(8.+c.z*.13);w.z=c.z*.2-40.;}
    vP=aP;vB=aB;vF=f;vQ=q;vH=aH;vN=m*vec3(0.,0.,1.);gl_Position=ecran(w);
-  }`, `precision highp float;varying vec2 vP;varying float vB,vF,vQ;varying vec3 vN;varying vec4 vH;uniform vec2 R,I;uniform float M,ombre,p;uniform sampler2D t;
+  }`, `precision highp float;varying vec2 vP;varying float vB,vF,vQ;varying vec3 vN;varying vec4 vH;uniform vec2 R,I;uniform float M,ombre,p,T,K;uniform vec4 Z,B;uniform sampler2D t;
+  /* l'image vit : le vent passe dans les fleurs, le phare tourne, la torche tremble */
+  vec2 dansImage(vec2 u){return u*Z.xy+(1.-Z.xy)*Z.zw;}
+  vec2 vent(vec2 u){vec2 i=dansImage(u);float k=smoothstep(B.x,B.y,i.y)*(1.-smoothstep(B.z,B.w,i.y));
+   return vec2(.0034*sin(T*1.35+i.x*19.+i.y*5.)+.0019*sin(T*2.3+i.x*47.),.0010*sin(T*1.7+i.x*31.))*k;}
+  vec3 lueur(vec3 c,vec2 u){vec2 i=dansImage(u);float l=dot(c,vec3(.3,.6,.1));
+   if(K<1.5)return c;
+   if(K<2.5){vec2 d=(i-vec2(.835,.165))*vec2(1.78,1.);float a=atan(d.y,-d.x),s=.72+.34*sin(T*.55);return c*(1.+smoothstep(.12,.5,l)*(.34*exp(-pow((a-s)/.13,2.))-.07));}
+   if(K<3.5){float s=mod(T*.24,2.6)-.4;return c+vec3(1.,.97,.92)*.26*exp(-pow((i.x+i.y*.45-s)/.045,2.))*(.35+l)*(B.x>8.5?smoothstep(.36,.46,i.y):smoothstep(.42,.56,i.x));}
+   if(K<4.5)return c;
+   vec2 d=(i-vec2(.466,.515))*vec2(1.78,1.);float f=.62+.22*sin(T*9.)+.16*sin(T*14.7+1.);c+=vec3(1.,.48,.16)*.42*f*exp(-dot(d,d)/.0035);c+=vec3(.55,.25,.10)*.30*f*exp(-dot(d,d)/.05);
+   float m=smoothstep(.12,.40,max(c.r,c.b)-c.g);return c*(1.+m*.30*sin(T*1.1+i.x*11.+i.y*7.));}
   void main(){
    vec2 u=vP/R;if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)discard;
    if(ombre>.5){float a=.34*smoothstep(0.,16.,vB)*smoothstep(0.,.10,vQ);gl_FragColor=vec4(0.,0.,0.,a);return;}
    float f=smoothstep(-.02,.02,vF-length(vP-I)/M);
-   vec2 e=(vH.xy-.5)*.016*f;vec3 c=texture2D(t,clamp(u+e,0.,1.)).rgb;
+   u+=vent(u);vec2 e=(vH.xy-.5)*.016*f;vec3 c=texture2D(t,clamp(u+e,0.,1.)).rgb;
    if(f>0.){vec2 b=(vH.zw-.5)*.004*(1.-smoothstep(0.,26.,vB));c.r=texture2D(t,clamp(u+e+b,0.,1.)).r;c.b=texture2D(t,clamp(u+e-b,0.,1.)).b;}
-   c*=1.+f*(vH.z-.5)*.26;
+   c=lueur(c,u);c*=1.+f*(vH.z-.5)*.26;
    vec3 n=normalize(vN);if(n.z<0.)c=mix(vec3(.055,.045,.05),c,.16);
    float s=pow(max(0.,dot(normalize(vec3(n.xy,abs(n.z))),normalize(vec3(.30,-.42,.86)))),46.)*smoothstep(0.,.12,vQ);c+=s*vec3(1.,.96,.90)*.75;
    c=mix(c,vec3(0.),f*.55*(1.-smoothstep(1.2,4.5,vB)));
@@ -113,8 +124,18 @@
   const attr = (P, pas, L) => { for (const [n, t, o] of L) if (P.a[n] !== undefined) { g.enableVertexAttribArray(P.a[n]); g.vertexAttribPointer(P.a[n], t, g.FLOAT, false, pas * 4, o * 4); } };
   const libre = P => { for (const n in P.a) g.disableVertexAttribArray(P.a[n]); };
 
+  /* une vitre intacte : la même image, sans une fente */
+  const plein = g.createBuffer(); let temps = 0;
+  const VENT = { ouverture: [1, [.44, .50, .66, .86], [.40, .50, .74, .90]], ia: [2, [.47, .56, 2, 3], [.40, .55, 2, 3]], web: [3, [8, 9, 10, 11], [9, 10, 11, 12]], ecriture: [4, [.66, .78, 2, 3], [.60, .75, 2, 3]], jeux: [5, [8, 9, 10, 11], [8, 9, 10, 11]] };
+  function vivre(v) { const c = v.vitre.querySelector('canvas'), q = c.vue || [1, 1, .5, .5], n = VENT[v.vitre.dataset.large] || VENT.web, h = matchMedia('(max-aspect-ratio: 1/1)').matches; g.useProgram(verre.p); g.uniform4f(verre.u.Z, ...q); g.uniform4f(verre.u.B, ...n[h ? 2 : 1]); g.uniform1f(verre.u.K, h && n[0] !== 4 && n[0] !== 1 ? (n[0] === 3 ? 3 : 1) : n[0]); g.uniform1f(verre.u.T, temps); }
+  function reposer(v, haut) {
+    const w = v.vitre.clientWidth, h = v.vitre.clientHeight, S = []; for (const [x, y] of [[0, 0], [w, 0], [0, h], [w, h]]) S.push(x, y, w / 2, h / 2, .5, .5, .5, .5, 999);
+    g.useProgram(verre.p); g.uniform2f(verre.u.R, w, h); g.uniform2f(verre.u.I, -1e4, -1e4); g.uniform1f(verre.u.p, 0); g.uniform1f(verre.u.haut, haut); g.uniform1f(verre.u.M, 1); g.uniform1f(verre.u.V, H); g.uniform1f(verre.u.ombre, 0); vivre(v);
+    g.bindTexture(g.TEXTURE_2D, v.tx); g.bindBuffer(g.ARRAY_BUFFER, plein); g.bufferData(g.ARRAY_BUFFER, new Float32Array(S), g.DYNAMIC_DRAW); attr(verre, 9, [['aP', 2, 0], ['aC', 2, 2], ['aH', 4, 4], ['aB', 1, 8]]); g.drawArrays(g.TRIANGLE_STRIP, 0, 4); libre(verre);
+  }
   function dessiner(v, haut) {
     for (const P of [verre, poudre]) { g.useProgram(P.p); g.uniform2f(P.u.R, v.w, v.h); g.uniform2f(P.u.I, v.x, v.y); g.uniform1f(P.u.p, v.p); g.uniform1f(P.u.haut, haut); g.uniform1f(P.u.M, v.R); g.uniform1f(P.u.V, H); }
+    vivre(v);
     g.useProgram(verre.p); g.bindTexture(g.TEXTURE_2D, v.tx); g.bindBuffer(g.ARRAY_BUFFER, v.buf); attr(verre, 9, [['aP', 2, 0], ['aC', 2, 2], ['aH', 4, 4], ['aB', 1, 8]]);
     if (v.p > .2) { g.depthMask(false); g.uniform1f(verre.u.ombre, 1); g.drawArrays(g.TRIANGLES, 0, v.nb); g.depthMask(true); }
     g.uniform1f(verre.u.ombre, 0); g.enable(g.DEPTH_TEST); g.drawArrays(g.TRIANGLES, 0, v.nb); g.disable(g.DEPTH_TEST); libre(verre);
@@ -133,12 +154,13 @@
   function boucle(t) {
     requestAnimationFrame(boucle); const dt = Math.min(.05, (t - avant) / 1000) || .016; avant = t;
     vent += ((scrollY - ay) / dt - vent) * Math.min(1, dt * 7); ay = scrollY; vent = Math.max(-2600, Math.min(2600, vent));
-    const n = nav(); let actif = null, sur = 0; course = E * 1.2;
+    const n = nav(); let actif = null, repos = null, sur = 0; temps = t / 1000; course = E * 1.2;
     for (const v of V) { const r = v.e.getBoundingClientRect(); if (r.top > E || r.bottom < 0) { v.p = v.cible = r.top > E ? 0 : 1; montrer(v); continue; }
       v.cible = Math.min(1, Math.max(0, (n - r.top) / course)); if (Math.abs(v.cible - v.p) > .0004) v.p += (v.cible - v.p) * (1 - Math.exp(-dt * 11)); else v.p = v.cible;
-      if (r.top < H * .3 && v.cible < .98) sur = 1; if (v.p > .0005 && v.p < .996) actif = v; montrer(v); }
+      if (r.top < H * .3 && v.cible < .98) sur = 1; if (v.p > .0005 && v.p < .996) actif = v; else if (v.p <= .0005) repos = v; montrer(v); }
     fort += (sur * .9 - fort) * Math.min(1, dt * 3);
     g.viewport(0, 0, toile.width, toile.height); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
+    if (repos && image(repos)) reposer(repos, Math.max(0, repos.e.getBoundingClientRect().top - n));
     if (actif && image(actif)) { if (!actif.nb) briser(actif); dessiner(actif, Math.max(0, actif.e.getBoundingClientRect().top - n)); }
     petales(dt, t / 1000);
   }

@@ -9,7 +9,8 @@ Ma page personnelle : https://keogo811.github.io/portfolio/
 - `index.html` et `en/index.html` : la page, en français et en anglais
 - `style.css` : la mise en page
 - `encre.js` : le pinceau qui découvre la couleur, les cases qui se peignent, les fleurs, la musique
-- `verre.js` : le miroir brisé et les pétales, en WebGL
+- `verre.js` : le miroir brisé, le vent dans les images et les pétales, en WebGL
+- `vivant.js` : les gravures et les extraits animés, les tableaux de Ruins Wrath, l'œil, la Lycoris radiata
 - `images/`, `video/`, `son/`, `polices/`, `cv/`
 
 Aucun framework, aucune bibliothèque, aucune étape de construction. Sans WebGL, ou si le visiteur a demandé moins d'animations, la page se lit normalement, sans la casse.

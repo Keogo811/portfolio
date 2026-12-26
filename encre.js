@@ -29,7 +29,7 @@
       c.restore();
     }
   }
-  const cadrer = (c, im, W, H, pos) => { const s = Math.max(W / im.naturalWidth, H / im.naturalHeight), [x, y] = pos.split(' ').map(v => parseFloat(v) / 100); c.drawImage(im, (W - im.naturalWidth * s) * x, (H - im.naturalHeight * s) * y, im.naturalWidth * s, im.naturalHeight * s); };
+  const cadrer = (c, im, W, H, pos) => { const s = Math.max(W / im.naturalWidth, H / im.naturalHeight), [x, y] = pos.split(' ').map(v => parseFloat(v) / 100); c.canvas.vue = [W / im.naturalWidth / s, H / im.naturalHeight / s, x, y]; c.drawImage(im, (W - im.naturalWidth * s) * x, (H - im.naturalHeight * s) * y, im.naturalWidth * s, im.naturalHeight * s); };
   function ombrer(c, zone, W, H, h) {
     const L = zone.classList, d = (x1, y1, x2, y2, A) => { const g = c.createLinearGradient(x1, y1, x2, y2); A.forEach(([k, v]) => g.addColorStop(k, v)); c.fillStyle = g; c.fillRect(0, 0, W, H); };
     if (L.contains('ouverture')) d(0, H * .76, 0, H, [[0, '#0e0b0c00'], [.7, '#0e0b0cd9'], [1, '#0e0b0cf2']]);
@@ -144,5 +144,5 @@
   if (son) son.onclick = () => { if (!a) { a = new Audio(son.dataset.src); a.loop = true; a.volume = .5; } const joue = a.paused; joue ? a.play().catch(() => {}) : a.pause(); son.setAttribute('aria-pressed', joue); };
 
   /* la vidéo ne tourne que lorsqu'on la voit */
-  const v = document.querySelector('video'); if (v) { if (calme) { v.controls = true; } else new IntersectionObserver(E => E.forEach(e => e.isIntersecting ? v.play().catch(() => { v.controls = true; }) : v.pause()), { threshold: .2 }).observe(v); }
+  const v = document.querySelector('.film video:not([controls])'); if (v) { if (calme) { v.controls = true; } else new IntersectionObserver(E => E.forEach(e => e.isIntersecting ? v.play().catch(() => { v.controls = true; }) : v.pause()), { threshold: .2 }).observe(v); }
 })();

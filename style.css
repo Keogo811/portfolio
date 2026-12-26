@@ -105,7 +105,6 @@ dt{font:1.5rem/1.2 Fell,Georgia,serif}
 .deux p,.site p{max-width:34em}
 .deux>p+p{margin-top:0}
 .texte+.planche{margin-top:clamp(2.2rem,6vh,3.6rem)}
-img[src*=rw-execution]{object-position:70% 100%}
 .parcours{list-style:none;padding:0;display:grid;gap:1.3rem}
 .parcours li{display:grid;grid-template-columns:7.4rem 1fr;gap:1rem;line-height:1.5}
 .parcours span{font:italic 1.2rem/1.35 Fell,Georgia,serif;color:var(--sang)}
@@ -248,13 +247,13 @@ canvas.lycoris.haute{height:clamp(220px,34vw,480px);background:var(--encre)}
   .points{grid-template-columns:repeat(24,1fr)}
   .estampes{grid-template-columns:1fr 1fr}
   .gouts-grille{grid-template-columns:1fr}
-  .rangee>div{flex-wrap:wrap}.rangee a{flex-basis:38%}.rangee img{height:100%;object-fit:cover}
+  .rangee>div{flex-wrap:wrap}.rangee a{flex-basis:38%}.rangee a:first-child:nth-last-child(3),.rangee a:first-child:nth-last-child(3)~a,.rangee a:first-child:nth-last-child(5)~a:nth-child(n+3){flex-basis:27%}.rangee img{height:100%;object-fit:cover}
   .parcours li{grid-template-columns:1fr;gap:0}
   .inverse>.case{order:0}
   .planche{--s:2rem;grid-template-columns:repeat(2,1fr);row-gap:0}
   .planche .case{grid-column:span 2;margin-left:0;--p:polygon(0 0,100% 0,100% calc(100% - 1.4rem),0 100%);margin-bottom:calc(var(--g) - 1.4rem)}
   .planche .case:nth-child(even){--p:polygon(0 1.4rem,100% 0,100% 100%,0 calc(100% - 1.4rem))}
-  .planche .cadre{height:60vw}.trio .cadre{height:104vw}.planche .pix .cadre{height:42vw}
+  .planche .cadre{height:60vw}.trio .cadre{height:104vw}.planche .pix .cadre{height:54vw}.planche .pix figcaption{font-size:.86rem;bottom:1.7rem}
   .case figcaption,.d2 figcaption{left:.7rem;right:auto;bottom:2.1rem;max-width:calc(100% - 1.4rem)}
   .geste{right:var(--marge);bottom:5.4rem;font-size:1.15rem}
   .credit{left:var(--marge);right:var(--marge);bottom:1.4rem;text-align:left;font-size:.86rem;max-width:none}
@@ -263,3 +262,74 @@ canvas.lycoris.haute{height:clamp(220px,34vw,480px);background:var(--encre)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}mark{background-size:100% .30em}}
 @media print{.chemin,#verre,canvas.lycoris{display:none}}
 .rangee .rangee{margin-top:.7rem}
+
+/* ---------- ce qui bouge ---------- */
+.gravure{position:relative;display:block;overflow:hidden}
+.vif{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s;pointer-events:none}
+.vif.la{opacity:1}
+.cadre>canvas.encre{z-index:2}
+.trio .vif,.trio img{object-position:50% 20%}
+.pix .vif{image-rendering:pixelated}
+.estampes .gravure{margin-bottom:.9rem;transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+.estampes .gravure img,.gouts-grille .gravure img,.chapitres .gravure img{margin:0;border:0;width:100%;height:auto}
+.estampes a:hover .gravure{transform:translateY(-.5rem) rotate(-.8deg)}.estampes a:hover img{transform:none}
+.gouts-grille .gravure{border:2px solid #1b1413}
+
+/* ---------- Ruins Wrath : les tableaux du menu, en relief ---------- */
+.scene{position:relative;left:50%;width:100vw;margin-left:-50vw;height:min(calc(var(--ecran) - var(--nav)),62vw);min-height:36rem;overflow:hidden;background:#0a0709;color:#fbf3e6}
+.plans,.plan{position:absolute;inset:0}
+.plan{opacity:0;transition:opacity .7s}
+.plan.la{opacity:1}
+.plan img{position:absolute;inset:-3%;width:106%;height:106%;max-width:none;object-fit:cover;object-position:70% 60%;transform:translate3d(calc(var(--mx,0)*var(--f)),calc(var(--my,0)*var(--f)),0);will-change:transform}
+.fond{--f:-9px}.gens{--f:26px}
+.plan .gens{transform-origin:75% 100%}
+.plan.la .gens{animation:entrer .8s cubic-bezier(.2,.9,.3,1) both}
+@keyframes entrer{from{translate:5rem 0;opacity:0}}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0709e0 0,#0a0709a0 30%,#0a070900 58%),linear-gradient(0deg,#0a0709f2 0,#0a070900 42%);pointer-events:none}
+.dessus,.choix{position:absolute;z-index:2;left:max(var(--marge),calc(50% - 38rem));right:max(var(--marge),calc(50% - 38rem))}
+.dessus{top:clamp(2rem,8vh,5rem)}
+.dessus h2{font-size:min(11vw,19vh);line-height:.84;letter-spacing:-.035em}
+.dessus .accroche{margin:1em 0 0!important;max-width:15em;text-shadow:0 0 1em #0a0709}
+.choix{bottom:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #fbf3e655}
+.choix button{background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:1rem 1.4rem 1.4rem 0;display:block;position:relative;opacity:.86;transition:opacity .25s;align-self:start}
+.choix button::before{content:"";position:absolute;left:0;top:-2px;height:4px;width:100%;background:var(--braise);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+.choix button:hover,.choix [aria-pressed=true]{opacity:1}
+.choix [aria-pressed=true]::before{transform:none}
+.choix b{display:block;font:400 1.55rem/1.15 Fell,Georgia,serif;margin-bottom:.25em}
+.choix span{display:block;font-size:.98rem;line-height:1.42}
+.scene+.texte{margin-bottom:clamp(2.2rem,6vh,3.6rem)}
+.chapitres{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:1.1rem;margin-top:clamp(2.6rem,7vh,4.2rem)}
+.chapitres li{line-height:1.42}
+.chapitres .gravure{aspect-ratio:16/9;margin-bottom:.8rem}.chapitres .gravure img{height:100%;object-fit:cover}
+.chapitres b{display:block;font:400 1.42rem/1.15 Fell,Georgia,serif;color:#fbf3e6;margin-bottom:.25em}
+.chapitres b i{color:#ff7a80;margin-right:.15em}
+.chapitres li>span:last-child{font-size:1rem}
+
+/* l'œil : un, deux, trois */
+.guet{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(1.5rem,5vw,4.5rem);align-items:center;margin-top:clamp(3rem,9vh,5.5rem);touch-action:pan-y}
+.guet canvas{width:100%;aspect-ratio:16/10}
+.guet p{max-width:30em}
+.guet .route{height:.6rem;margin-top:1.6rem;background:linear-gradient(#e6dccb66,#e6dccb66) 0 50%/100% 1px no-repeat}
+.guet .route i{display:block;height:100%;width:100%;transform:scaleX(var(--a,0));transform-origin:0 50%;background:var(--braise);-webkit-mask:url(images/trait.webp) 0 50%/100% 100% no-repeat;mask:url(images/trait.webp) 0 50%/100% 100% no-repeat}
+.guet output{display:block;min-height:1.5em;margin-top:.7rem;font:italic 1.45rem/1.3 Fell,Georgia,serif;color:#fbf3e6}
+
+/* ---------- Lycoris radiata ---------- */
+.fleur{position:relative;left:50%;width:100vw;margin:clamp(3.5rem,10vh,6rem) 0 0 -50vw;background:var(--encre);color:var(--os);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1rem,4vw,4rem);align-items:center;padding-right:max(var(--marge),calc(50vw - 38rem));overflow:hidden}
+.fleur canvas{width:100%;height:clamp(30rem,92vh,52rem)}
+.fleur h3{font-size:clamp(2.8rem,6.2vw,5.4rem);line-height:.92;letter-spacing:-.02em;color:#fbf3e6;margin-bottom:.35em}
+.fleur .accroche{color:#ff7a80;margin-bottom:1.1em}
+.fleur p{max-width:29em}
+.fleur+.galerie{margin-top:clamp(3.5rem,10vh,6rem)}
+@media (max-width:52rem){
+  .scene{height:calc(var(--ecran) - var(--nav));min-height:44rem;max-height:56rem}
+  .plan img{object-position:80% 60%;top:21%;bottom:auto;height:66%}
+  .scene::after{background:linear-gradient(0deg,#0a0709 0,#0a0709 15%,#0a070900 40%),linear-gradient(180deg,#0a0709 0,#0a0709 22%,#0a0709a0 38%,#0a070900 52%)}
+  .dessus{top:1.8rem}.dessus h2{font-size:21vw}.dessus .actions{margin-top:.9rem!important}
+  .choix{grid-template-columns:repeat(3,auto);justify-content:space-between;column-gap:1rem;padding-bottom:.6rem}.choix button{padding:.55rem 0;min-height:2.8rem}.choix [aria-pressed=true]{grid-column:1/-1;order:-1;padding-top:.8rem}.choix b{font-size:1.22rem}.choix button:not([aria-pressed=true]) span{display:none}.choix span{line-height:1.4}
+  .chapitres{grid-template-columns:1fr 1fr}
+  .guet,.fleur{grid-template-columns:1fr}
+  .fleur{padding:0 var(--marge) 3.4rem}.fleur canvas{width:calc(100% + 2*var(--marge));margin-left:calc(-1*var(--marge));height:112vw}
+}
+@media (min-width:52.01rem) and (max-width:75rem){.chapitres{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){.vif{display:none}.plan.la .gens{animation:none}}
+@media (forced-colors:active){.choix [aria-pressed=true] b{text-decoration:underline}}
