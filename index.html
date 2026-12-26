@@ -17,20 +17,26 @@
 <body>
 <nav class="chemin" aria-label="Parties">
   <a class="nom" href="#haut">Keogo</a>
-  <div><a href="#moi">Moi</a><a href="#ia">IA</a><a href="#web">Web</a><a href="#ecriture">Écriture</a><a href="#jeux">Jeux</a><a href="#contact">Contact</a></div>
+  <div><a href="#phares">Projets</a><a href="#moi">Moi</a><a href="#ia">IA</a><a href="#web">Web</a><a href="#ecriture">Écriture</a><a href="#jeux">Jeux</a><a href="#contact">Contact</a></div>
   <p><button id="son" type="button" aria-pressed="false" data-src="son/lycoris.mp3">Musique</button><a href="en/index.html" lang="en" hreflang="en">English</a></p>
 </nav>
 <main id="haut">
 
-<section class="passage" id="moi">
-  <div class="vitre ouverture clair" data-choc=".80 .52" data-large="ouverture" data-haut="ouverture-haut" data-pos="78% 60%" data-posh="62% 80%">
-    <picture><source media="(max-aspect-ratio: 1/1)" srcset="images/ouverture-haut-encre.webp"><img src="images/ouverture-encre.webp" alt="Red Kitsune, de dos, dans un champ de lycoris rouges, face à un colosse devant le soleil" fetchpriority="high" style="--pos:78% 60%;--posh:62% 80%"></picture>
-    <div class="titre"><h1>Keogo</h1><p>Étudiant en intelligence artificielle, développeur full-stack. Écrivain et créateur de jeux par passion.</p></div>
-    <p class="geste">Passe sur l’encre, elle prend vie. Descends, et la vitre se brise.</p>
-    <p class="credit">Visuel : Red Kitsune, personnage d’un de mes jeux, Ruins Wrath.</p>
+<section class="passage" id="accueil">
+  <div class="vitre ouverture" data-choc=".72 .46" data-large="ouverture" data-haut="ouverture-haut" data-pos="50% 60%" data-posh="50% 100%">
+    <picture><source media="(max-aspect-ratio: 1/1)" srcset="images/ouverture-haut-encre.webp"><img src="images/ouverture-encre.webp" alt="Red Kitsune, sabre en main, cheveux blancs dans le vent, devant une lune immense et un champ de lycoris rouges" fetchpriority="high" style="--pos:50% 60%;--posh:50% 100%"></picture>
+    <div class="titre"><h1>Keogo</h1>
+    <p class="statut">Étudiant en intelligence artificielle<br>et développeur full-stack</p><p>Hugo Kingkeomanivong, 21 ans, à Paris.<br>Je cherche un stage en 2027,<br>puis une alternance dès la rentrée.</p>
+    <p class="actions"><a class="trait" href="#phares"><span>Mes trois projets phares</span></a> <a class="lien" href="cv/Hugo-Kingkeomanivong-CV.pdf">Mon CV</a> <a class="lien" href="mailto:hkingkeoman@gmail.com">M’écrire</a></p></div>
+    <p class="credit"><a class="jeu" href="#ruins-wrath">Visuel : mon jeu Ruins Wrath</a></p>
   </div>
   <div class="page papier"><div class="fil">
-    <div class="bref">
+    <section class="phares" id="phares" aria-labelledby="titre-phares"><h2 class="petit" id="titre-phares">Trois projets phares</h2><div class="triptyque">
+      <article class="phare"><div class="tableau"><canvas data-tableau="aegins" role="img" aria-label="Un visage de profil, fait de souvenirs qui s’envolent avec ses cheveux"></canvas></div><div class="mot"><h3>AEGINS</h3><p>Des entités IA avec un passé, un journal et une mémoire qui oublie.</p><p class="actions"><a class="trait" href="#aegins" aria-label="Voir AEGINS en détail"><span>Voir en détail</span></a></p></div></article>
+      <article class="phare"><div class="tableau"><canvas data-tableau="phare" role="img" aria-label="Un phare balaie un champ de 885 fleurs, une par étudiant ; celles des étudiants qui ont abandonné s’allument en rouge"></canvas></div><div class="mot"><h3>Student Lighthouse</h3><p>Un modèle qui repère les étudiants près d’abandonner. 49 de ses 50 premiers signalements étaient justes.</p><p class="actions"><a class="trait" href="#student-lighthouse" aria-label="Voir Student Lighthouse en détail"><span>Voir en détail</span></a></p></div></article>
+      <article class="phare"><div class="tableau"><img src="images/ph-rw.webp" alt="Combats de Ruins Wrath, sous la lune et sous un œil géant" width="760" height="760" decoding="async"><video data-src="video/ph-rw.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><div class="mot"><h3>Ruins Wrath</h3><p>Mon jeu d’action en 3D, à jouer dans le navigateur.</p><p class="actions"><a class="trait" href="#ruins-wrath" aria-label="Voir Ruins Wrath en détail"><span>Voir en détail</span></a> <a class="lien" href="https://keogo811.github.io/Ruins-Wrath/">Jouer</a></p></div></article>
+    </div></section>
+    <div class="bref" id="moi">
       <div><p class="accroche">Je m’appelle <strong>Hugo Kingkeomanivong</strong>. J’étudie l’<mark>intelligence artificielle</mark> à Aivancity et je construis des <mark>applications complètes</mark>, de la base de données à l’écran. Le reste du temps, j’écris, je dessine et je crée des mondes.</p>
         <dl><div><dt>Je vis à</dt><dd>Paris, France</dd></div><div><dt>J’ai</dt><dd>21 ans</dd></div><div><dt>Je parle</dt><dd>Français, et anglais couramment (C1)</dd></div></dl></div>
       <aside class="encadre rouge"><h2 class="petit">Je cherche</h2>
@@ -60,6 +66,7 @@
   <div class="vitre nuit" data-choc=".835 .17" data-large="ia" data-haut="ia-haut" data-pos="70% 25%" data-posh="50% 100%">
     <picture><source media="(max-aspect-ratio: 1/1)" srcset="images/ia-haut.webp"><img src="images/ia.webp" alt="Un phare éclaire un champ de 885 fleurs : les rouges se massent dans le faisceau" loading="lazy" style="--pos:70% 25%;--posh:50% 100%"></picture>
     <div class="titre"><h2>Intelligence<br>artificielle</h2><p>Des modèles qui aident à décider, des entités qui se souviennent.</p></div>
+    <p class="credit"><a class="jeu" href="#student-lighthouse">Visuel : mon projet Student Lighthouse</a></p>
   </div>
   <div class="page papier"><div class="fil">
     <article class="recit" id="student-lighthouse"><h2>Student Lighthouse</h2><p class="accroche">Une université peut suivre 200 étudiants. <mark>Lesquels appeler d’abord ?</mark></p>
@@ -127,7 +134,7 @@
   <div class="vitre nuit bas" data-choc=".5 .42" data-large="jeux" data-haut="jeux-haut" data-pos="50% 50%" data-posh="50% 50%">
     <picture><source media="(max-aspect-ratio: 1/1)" srcset="images/jeux-haut.webp"><img src="images/jeux.webp" alt="Low Ruins : une petite fille à la torche sous une arche de cristaux roses" loading="lazy" style="--pos:50% 50%;--posh:50% 50%"></picture>
     <div class="titre"><h2>Jeux</h2><p>Mes histoires, quand on peut marcher dedans.</p></div>
-    <p class="credit">Visuel : Low Ruins, deuxième arc.</p>
+    <p class="credit"><a class="jeu" href="#low-ruins">Visuel : mon jeu Low Ruins</a></p>
   </div>
   <div class="page nuit"><div class="fil">
     <article class="recit" id="low-ruins"><h2>Low Ruins</h2><p class="accroche">Le ciel s’est brisé comme un miroir. <mark>Ta petite sœur est quelque part dessous.</mark></p>
@@ -178,10 +185,11 @@
         <figure class="case d2 c7" data-encre=rw-geant><div class="cadre"><img src="images/rw-geant.webp" alt="Brother grimpe sur un géant de pierre" width="1120" height="630" loading="lazy" decoding="async"><video class="vif" data-src="video/rw-geant.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><figcaption>Un géant, ça s’escalade</figcaption></figure>
       </div>
       <ol class="chapitres"><li><span class="gravure"><img src="images/rw-c1.webp" alt="" width="720" height="405" loading="lazy" decoding="async"><video class="vif" data-src="video/rw-c1.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span><b><i>I</i> La chute</b><span>Une ville vivante se change en pierre derrière lui.</span></li><li><span class="gravure"><img src="images/rw-c2.webp" alt="" width="720" height="405" loading="lazy" decoding="async"><video class="vif" data-src="video/rw-c2.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span><b><i>II</i> La bête</b><span>Brother lâché dans la cité. Il ne fait aucune différence.</span></li><li><span class="gravure"><img src="images/rw-c3.webp" alt="" width="720" height="405" loading="lazy" decoding="async"><video class="vif" data-src="video/rw-c3.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span><b><i>III</i> La voyageuse</b><span>Quelques heures plus tôt, Kitsune arrive un jour de fête.</span></li><li><span class="gravure"><img src="images/rw-c4.webp" alt="" width="720" height="405" loading="lazy" decoding="async"><video class="vif" data-src="video/rw-c4.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span><b><i>IV</i> Le malentendu</b><span>Ils se battent, puis ils se battent dos à dos.</span></li><li><span class="gravure"><img src="images/rw-c5.webp" alt="" width="720" height="405" loading="lazy" decoding="async"><video class="vif" data-src="video/rw-c5.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span><b><i>V</i> Un, deux, trois</b><span>L’œil ferme les paupières et compte. Ne bouge plus.</span></li></ol>
-      <div class="guet" id="guet" data-mots="Un…|Deux…|Trois !|Vu. Tu repars de zéro.|Tu es passé. L’œil se ferme.|Bouge, l’œil est fermé.|Ne bouge plus.">
-        <canvas role="img" aria-label="Un œil géant qui te suit du regard"></canvas>
-        <div><h3>Un, deux, trois</h3><p>Au chapitre V, l’œil compte paupières fermées. <strong>Avance tant qu’il compte. Fige-toi quand il s’ouvre.</strong> Ici, avancer, c’est bouger la souris ou frotter l’écran.</p>
-        <p class="actions"><button type="button" class="trait"><span>Commencer</span></button></p><div class="route" aria-hidden="true"><i></i></div><output aria-live="polite"></output></div>
+      <div class="guet" id="guet" tabindex="-1" data-film="video/guet.mp4" data-mots="Un|Deux|Trois|L’œil s’ouvre|Vue|Le phare">
+        <img src="images/guet.webp" alt="Red Kitsune court sur une chaussée en ruines vers un phare, sous un œil géant" width="1280" height="720" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas>
+        <div class="regle"><h3>Un, deux, trois</h3><p class="jeu-debut">Le jeu du chapitre V. <strong>Maintiens la souris, le doigt ou la barre d’espace</strong> pour courir. Lâche tout avant que l’œil s’ouvre.</p><p class="actions jeu-debut"><button type="button" class="trait"><span>Courir</span></button></p>
+          <p class="jeu-fin">Elle est arrivée au phare. La suite se joue dans le vrai jeu, sabre en main.</p><p class="actions jeu-fin"><a class="trait" href="https://keogo811.github.io/Ruins-Wrath/"><span>Jouer à Ruins Wrath</span></a> <button type="button" class="lien">Recommencer</button></p></div>
+        <output aria-live="assertive"></output><div class="route" aria-hidden="true"><i></i></div>
       </div>
       <figure class="case plein film"><div class="cadre"><video src="video/ruins-wrath.mp4" poster="images/rw-affiche.webp" controls playsinline preload="none" width="1280" height="720" aria-label="Bande-annonce de Ruins Wrath"></video></div><figcaption>La bande-annonce, une minute et demie, filmée dans le jeu. Avec le son. Le jeu est violent.</figcaption></figure></article>
     <canvas class="lycoris" aria-hidden="true"></canvas>
@@ -208,8 +216,10 @@
 <canvas class="lycoris nuit haute" aria-hidden="true"></canvas>
 </main>
 <dialog id="vue"><button type="button">Fermer</button><img alt=""></dialog>
-<script src="encre.js"></script>
 <script src="verre.js"></script>
+<script src="encre.js"></script>
+<script src="phares.js" defer></script>
 <script src="vivant.js" defer></script>
+<script src="guet.js" defer></script>
 </body>
 </html>

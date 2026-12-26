@@ -37,17 +37,22 @@ main{padding-top:var(--nav)}
 .vitre :is(img,canvas){position:absolute;inset:0;width:100%;height:100%}
 .vitre img{object-fit:cover;object-position:var(--pos)}
 .titre{position:absolute;left:var(--marge);top:min(11vh,7rem);max-width:min(46rem,56vw);pointer-events:none}
-.ouverture .titre{top:min(6vh,4.5rem)}
+.ouverture .titre{top:0;bottom:0;max-width:min(52rem,58vw);display:flex;flex-direction:column;justify-content:center;padding-bottom:2vh}
 .vitre h1{font-size:min(16vw,26vh);line-height:.8;letter-spacing:-.035em;margin-left:-.03em}
 .vitre h2{font-size:min(9.6vw,17.5vh);line-height:.88;letter-spacing:-.03em;margin-left:-.03em}
 .titre p{font:italic min(2.05vw,3.7vh)/1.28 Fell,Georgia,serif;margin-top:1.5em;max-width:21em}
-.vitre h1+p{margin-top:1.55em;max-width:19em;line-height:1.22}
+.ouverture picture::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d0813e6 27%,#0d081300 62%)}
+.titre a,.credit a{pointer-events:auto}
+.titre .statut{font:400 min(3.35vw,6.4vh)/1.08 Fell,Georgia,serif;letter-spacing:-.01em;margin-top:1.12em;max-width:none;color:#fff}
+.ouverture h1{font-size:min(15vw,24vh)}
+.titre .statut+p{font:400 min(1.85vw,3.3vh)/1.36 Fell,Georgia,serif;margin-top:1.1em;max-width:25em;color:#f3eae0}
+.titre .actions{font-size:1rem;margin-top:min(1.9rem,3.6vh)!important}
 .bas .titre{top:auto;bottom:9vh}.bas .titre p{margin-top:.8em}
-.geste,.credit{position:absolute;bottom:1.5rem;color:#fbf3e6;--halo:#000;text-shadow:0 0 .5em #000;pointer-events:none}
-.geste{left:var(--marge);font:italic 1.3rem/1.3 Fell,Georgia,serif}
-.credit{right:var(--marge);max-width:21rem;font-size:.92rem;line-height:1.4;text-align:right}
+.credit{position:absolute;right:var(--marge);bottom:1.6rem;pointer-events:none}
+.credit a{display:block;border:1px solid;background:#0e0b0ccc;color:#fbf3e6;padding:.55em .9em .6em;font-size:.95rem;line-height:1.3;text-decoration:none}
 .peinte :is(h1,h2,p){-webkit-text-fill-color:transparent;text-shadow:none}
-.peinte img{visibility:hidden}
+.peinte:not(.ouverture) img{visibility:hidden}
+.peinte .trait::before{visibility:hidden}
 .brisee{visibility:hidden}
 /* avec le verre : la page attend sous sa vitre, puis se laisse recouvrir par la suivante */
 #verre{position:fixed;left:0;top:var(--nav);width:100%;height:var(--V);z-index:50;pointer-events:none}
@@ -229,10 +234,15 @@ canvas.lycoris.haute{height:clamp(220px,34vw,480px);background:var(--encre)}
 
 @media (max-aspect-ratio:1/1){
   .vitre img{object-position:var(--posh)}
-  .titre,.ouverture .titre{top:6.5vh;left:var(--marge);right:var(--marge);max-width:none}
-  .vitre h1{font-size:min(32vw,19vh)}
+  .titre{top:6.5vh;left:var(--marge);right:var(--marge);max-width:none}
+  .ouverture picture::after{background:linear-gradient(180deg,#0d0813c8 20%,#0d081300 46%,#0d081300 52%,#0d0813eb 76%)}
+  .ouverture .titre{top:4.5vh;bottom:max(4.6rem,9vh);max-width:none;justify-content:flex-start;padding:0}
+  .vitre h1,.ouverture h1{font-size:min(32vw,19vh)}
   .vitre h2{font-size:min(17vw,11vh)}
-  .titre p,.vitre h1+p{font-size:min(5.6vw,2.9vh);max-width:17em;margin-top:1.1em}
+  .titre p{font-size:min(5.6vw,2.9vh);max-width:17em;margin-top:1.1em}
+  .titre .statut{font-size:min(6.3vw,3.6vh);margin-top:1.15em}
+  .titre .statut+p{font-size:min(4.5vw,2.35vh);max-width:none;margin-top:auto}
+  .titre .actions{gap:.4rem 1.3rem;margin-top:.9rem!important}
   .bas .titre{bottom:max(9rem,16vh)}
 }
 @media (max-width:52rem){
@@ -255,8 +265,7 @@ canvas.lycoris.haute{height:clamp(220px,34vw,480px);background:var(--encre)}
   .planche .case:nth-child(even){--p:polygon(0 1.4rem,100% 0,100% 100%,0 calc(100% - 1.4rem))}
   .planche .cadre{height:60vw}.trio .cadre{height:104vw}.planche .pix .cadre{height:54vw}.planche .pix figcaption{font-size:.86rem;bottom:1.7rem}
   .case figcaption,.d2 figcaption{left:.7rem;right:auto;bottom:2.1rem;max-width:calc(100% - 1.4rem)}
-  .geste{right:var(--marge);bottom:5.4rem;font-size:1.15rem}
-  .credit{left:var(--marge);right:var(--marge);bottom:1.4rem;text-align:left;font-size:.86rem;max-width:none}
+  .credit{left:var(--marge);right:auto;bottom:1.2rem}.credit a{font-size:.88rem}
 }
 @media (min-width:52.01rem) and (max-width:75rem){.gouts-grille{grid-template-columns:1fr 1fr}.bref{grid-template-columns:1.1fr 1fr}.bref dl{grid-template-columns:1fr 1fr}.entites{gap:1.2rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}mark{background-size:100% .30em}}
@@ -305,13 +314,45 @@ canvas.lycoris.haute{height:clamp(220px,34vw,480px);background:var(--encre)}
 .chapitres b i{color:#ff7a80;margin-right:.15em}
 .chapitres li>span:last-child{font-size:1rem}
 
-/* l'œil : un, deux, trois */
-.guet{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(1.5rem,5vw,4.5rem);align-items:center;margin-top:clamp(3rem,9vh,5.5rem);touch-action:pan-y}
-.guet canvas{width:100%;aspect-ratio:16/10}
-.guet p{max-width:30em}
-.guet .route{height:.6rem;margin-top:1.6rem;background:linear-gradient(#e6dccb66,#e6dccb66) 0 50%/100% 1px no-repeat}
-.guet .route i{display:block;height:100%;width:100%;transform:scaleX(var(--a,0));transform-origin:0 50%;background:var(--braise);-webkit-mask:url(images/trait.webp) 0 50%/100% 100% no-repeat;mask:url(images/trait.webp) 0 50%/100% 100% no-repeat}
-.guet output{display:block;min-height:1.5em;margin-top:.7rem;font:italic 1.45rem/1.3 Fell,Georgia,serif;color:#fbf3e6}
+/* un, deux, trois : la course au phare */
+.guet{position:relative;left:50%;width:100vw;margin:clamp(3rem,9vh,5.5rem) 0 clamp(3rem,9vh,5.5rem) -50vw;height:min(calc(var(--ecran) - var(--nav)),56.25vw);min-height:30rem;overflow:hidden;background:#0a0709;color:#fbf3e6;outline:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.guet>:is(img,canvas){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.guet>canvas{opacity:0;transition:opacity .4s}.guet.prete>canvas{opacity:1}
+.regle{position:absolute;z-index:2;left:max(var(--marge),calc(50% - 38rem));top:50%;transform:translateY(-50%);max-width:min(25rem,44vw);transition:opacity .3s}
+.regle h3{font-size:min(7.4vw,14vh);line-height:.86;letter-spacing:-.03em;margin-bottom:.35em}
+.regle p{text-shadow:0 0 .8em #0a0709}
+.jeu-fin{display:none}
+.guet[data-etat=gagne] .jeu-fin{display:block}.guet[data-etat=gagne] .actions.jeu-fin{display:flex}.guet[data-etat=gagne] .jeu-debut{display:none}
+.guet:is([data-etat=compte],[data-etat=ouvert],[data-etat=vu]){touch-action:none;cursor:grab}
+.guet:is([data-etat=compte],[data-etat=ouvert],[data-etat=vu]) .regle{opacity:0;visibility:hidden}
+.guet output{position:absolute;z-index:2;left:max(var(--marge),calc(50% - 38rem));bottom:clamp(2.6rem,9vh,5rem);font:400 min(17vw,30vh)/.8 Fell,Georgia,serif;letter-spacing:-.04em;color:#fbf3e6;pointer-events:none;opacity:0;text-shadow:0 0 .25em #0a070980}
+.guet output.la{animation:compter .9s cubic-bezier(.1,.9,.2,1) both}
+.guet[data-etat=ouvert] output{color:#0a0709;text-shadow:none;font-size:min(7vw,13vh)}.guet[data-etat=vu] output{color:var(--sang);text-shadow:none}
+.guet[data-etat=gagne] output,.guet[data-etat=attente] output{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@keyframes compter{0%{opacity:0;transform:scale(1.7);transform-origin:0 100%}30%{opacity:1}100%{opacity:1;transform:none;transform-origin:0 100%}}
+.guet .route{position:absolute;z-index:2;left:0;right:0;bottom:0;height:.5rem;background:#0a070999}
+.guet .route i{display:block;height:100%;transform:scaleX(var(--a,0));transform-origin:0 50%;background:var(--braise)}
+.guet[data-etat=attente] .route,.guet.fixe :is(.route,.jeu-debut.actions,canvas){display:none}
+button.lien{background:none;border:0;padding:0;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;cursor:pointer}
+
+/* ---------- les trois projets phares ---------- */
+.fil>.phares{max-width:none;margin:calc(-1*clamp(3.2rem,9vh,6rem)) calc(-1*var(--marge)) clamp(3.4rem,10vh,6rem);background:var(--encre);color:#fbf3e6;height:var(--V);min-height:36rem;display:flex;flex-direction:column}
+.phares h2.petit{margin:0;padding:clamp(1rem,2.6vh,1.7rem) var(--marge) clamp(.9rem,2.2vh,1.4rem);font-size:clamp(2.2rem,5.4vh,3.4rem);letter-spacing:-.02em}
+.triptyque{--s:clamp(2rem,5.5vw,6rem);flex:1;min-height:0;display:flex}
+.phare{position:relative;flex:1 1 0;min-width:0;overflow:hidden;transition:flex-grow .7s cubic-bezier(.2,.8,.2,1);clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);margin-left:calc(.55rem - var(--s))}
+.phare:first-child{margin-left:0;clip-path:polygon(0 0,100% 0,calc(100% - var(--s)) 100%,0 100%)}
+.phare:last-child{clip-path:polygon(var(--s) 0,100% 0,100% 100%,0 100%)}
+.tableau{position:absolute;top:0;bottom:0;left:50%;width:max(100%,48vw);transform:translateX(-50%)}
+.tableau>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phare::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#07050d 0,#07050de8 24%,#07050d00 58%);pointer-events:none}
+.mot{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 calc(var(--s) + 1rem) clamp(1.2rem,3.6vh,2.4rem) clamp(2rem,2.8vw,3rem);min-height:19rem;display:flex;flex-direction:column}
+.phare:first-child .mot{padding-left:var(--marge)}.phare:last-child .mot{padding-right:max(2rem,calc(var(--marge)*.6))}
+.mot h3{font-size:clamp(2.2rem,min(3.7vw,7vh),4rem);line-height:.92;letter-spacing:-.02em;margin-bottom:.35em}
+.mot p{max-width:19em;font-size:1.12rem;line-height:1.45}
+.mot .actions{margin-top:auto!important;padding-top:.9rem}
+.mot .trait::after{content:"";position:absolute;inset:-60vh -60vw}
+.mot .lien{position:relative;z-index:1}
+@media (hover:hover) and (min-width:52.01rem){.phare:is(:hover,:focus-within){flex-grow:1.42}}
 
 /* ---------- Lycoris radiata ---------- */
 .fleur{position:relative;left:50%;width:100vw;margin:clamp(3.5rem,10vh,6rem) 0 0 -50vw;background:var(--encre);color:var(--os);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1rem,4vw,4rem);align-items:center;padding-right:max(var(--marge),calc(50vw - 38rem));overflow:hidden}
@@ -327,7 +368,14 @@ canvas.lycoris.haute{height:clamp(220px,34vw,480px);background:var(--encre)}
   .dessus{top:1.8rem}.dessus h2{font-size:21vw}.dessus .actions{margin-top:.9rem!important}
   .choix{grid-template-columns:repeat(3,auto);justify-content:space-between;column-gap:1rem;padding-bottom:.6rem}.choix button{padding:.55rem 0;min-height:2.8rem}.choix [aria-pressed=true]{grid-column:1/-1;order:-1;padding-top:.8rem}.choix b{font-size:1.22rem}.choix button:not([aria-pressed=true]) span{display:none}.choix span{line-height:1.4}
   .chapitres{grid-template-columns:1fr 1fr}
-  .guet,.fleur{grid-template-columns:1fr}
+  .fleur{grid-template-columns:1fr}
+  .guet{height:150vw;max-height:calc(var(--ecran) - var(--nav));min-height:0}.guet>img{object-position:66% 42%}
+  .regle{top:auto;bottom:1.6rem;transform:none;left:var(--marge);right:var(--marge);max-width:none}.regle h3{font-size:14vw}.guet[data-etat=attente]::after,.guet[data-etat=gagne]::after,.guet.fixe::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0a0709 0,#0a0709d9 38%,#0a070900 66%)}
+  .guet output{font-size:30vw;bottom:2.2rem}.guet[data-etat=ouvert] output{font-size:15vw}
+  .fil>.phares{height:auto;min-height:0}.triptyque{flex-direction:column;gap:0}
+  .phare,.phare:first-child,.phare:last-child{flex:none;height:max(70vh,33rem);max-height:44rem;margin:0 0 calc(.55rem - 2.2rem);clip-path:polygon(0 2.2rem,100% 0,100% calc(100% - 2.2rem),0 100%)}
+  .phare:first-child{clip-path:polygon(0 0,100% 0,100% calc(100% - 2.2rem),0 100%)}.phare:last-child{margin-bottom:0;clip-path:polygon(0 2.2rem,100% 0,100% 100%,0 100%)}
+  .tableau{width:100%}.mot,.phare:first-child .mot,.phare:last-child .mot{padding:0 var(--marge) 3.4rem;min-height:0}.mot h3{font-size:12vw}
   .fleur{padding:0 var(--marge) 3.4rem}.fleur canvas{width:calc(100% + 2*var(--marge));margin-left:calc(-1*var(--marge));height:112vw}
 }
 @media (min-width:52.01rem) and (max-width:75rem){.chapitres{grid-template-columns:repeat(3,1fr)}}

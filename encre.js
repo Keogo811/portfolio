@@ -1,5 +1,5 @@
 /* L'encre et les fleurs. Aucun framework.
-   1. VITRES    : chaque partie s'ouvre sur une image. Sur la première, le pinceau (souris ou doigt) découvre la couleur sous l'encre.
+   1. VITRES    : chaque partie s'ouvre sur une image. La première est filmée dans Ruins Wrath, en couleur et à l'encre : le pinceau (souris ou doigt) passe de l'une à l'autre.
    2. CASES     : chaque image arrive à l'encre, puis se peint quand on la voit.
    3. LYCORIS   : les fleurs de Ruins Wrath poussent devant toi et tombent en poussière derrière.
    4. MUSIQUE   : coupée au départ. */
@@ -18,58 +18,73 @@
   /* ---------- 1. les vitres ---------- */
   /* image, ombre et texte sont peints sur un seul canevas : c'est lui que verre.js casse */
   const haute = () => matchMedia('(max-aspect-ratio: 1/1)').matches;
+  let brosse = null; pinceau.then(b => { brosse = document.createElement('canvas'); brosse.width = b.naturalWidth; brosse.height = b.naturalHeight; const c = brosse.getContext('2d'); c.drawImage(b, 0, 0); c.globalCompositeOperation = 'source-in'; c.fillStyle = '#c51524'; c.fillRect(0, 0, brosse.width, brosse.height); });
   function ecrire(c, zone, e) {
     const r0 = zone.getBoundingClientRect(), g = document.createRange();
+    /* les boutons : leur trait de pinceau, leur cadre ou leur soulignement */
+    for (const a of zone.querySelectorAll('a')) { const r = a.getBoundingClientRect(), x = r.left - r0.left, y = r.top - r0.top, w = r.width, h = r.height, vif = a.matches(':hover'), s = getComputedStyle(a); if (!w) continue; c.save(); c.scale(e, e); c.strokeStyle = s.color; c.fillStyle = s.color;
+      if (a.classList.contains('trait')) { if (brosse) { const k = vif ? 1.08 : 1, m = vif ? 1.14 : 1; c.drawImage(brosse, x, y - h * (m - 1) / 2, w * k, h * m); } }
+      else if (a.classList.contains('jeu')) { c.fillStyle = vif ? '#c51524' : '#0e0b0ccc'; c.fillRect(x, y, w, h); c.lineWidth = 1; c.strokeRect(x + .5, y + .5, w - 1, h - 1); }
+      else c.fillRect(x, y + h - 2, w, vif ? 2.5 : 1);
+      if (a.matches(':focus-visible')) { c.strokeStyle = '#ff7a80'; c.lineWidth = 3; c.strokeRect(x - 5, y - 5, w + 10, h + 10); } c.restore(); }
     for (const n of zone.querySelectorAll('h1,h2,p')) {
-      const s = getComputedStyle(n), marche = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let t;
-      c.save(); c.scale(e, e); c.font = `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; c.fillStyle = s.color; c.textBaseline = 'alphabetic'; if ('letterSpacing' in c) c.letterSpacing = s.letterSpacing === 'normal' ? '0px' : s.letterSpacing;
-      if (s.getPropertyValue('--halo').trim()) { c.shadowColor = s.getPropertyValue('--halo').trim(); c.shadowBlur = 14 * e; }
-      while ((t = marche.nextNode())) for (const m of t.data.matchAll(/\S+/g)) { g.setStart(t, m.index); g.setEnd(t, m.index + m[0].length); const r = g.getClientRects()[0]; if (!r) continue; const q = c.measureText(m[0]), a = q.fontBoundingBoxAscent, d = q.fontBoundingBoxDescent;
+      const marche = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let t;
+      while ((t = marche.nextNode())) {
+        const s = getComputedStyle(t.parentElement); c.save(); c.scale(e, e); c.font = `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; c.fillStyle = s.color; c.textBaseline = 'alphabetic'; if ('letterSpacing' in c) c.letterSpacing = s.letterSpacing === 'normal' ? '0px' : s.letterSpacing;
+        if (s.getPropertyValue('--halo').trim()) { c.shadowColor = s.getPropertyValue('--halo').trim(); c.shadowBlur = 14 * e; }
+        for (const m of t.data.matchAll(/\S+/g)) { g.setStart(t, m.index); g.setEnd(t, m.index + m[0].length); const r = g.getClientRects()[0]; if (!r) continue; const q = c.measureText(m[0]), a = q.fontBoundingBoxAscent, d = q.fontBoundingBoxDescent;
           c.fillText(m[0], r.left - r0.left, r.top - r0.top + (r.height - a - d) / 2 + a); if (c.shadowBlur) c.fillText(m[0], r.left - r0.left, r.top - r0.top + (r.height - a - d) / 2 + a); }
-      c.restore();
+        c.restore();
+      }
     }
   }
   const cadrer = (c, im, W, H, pos) => { const s = Math.max(W / im.naturalWidth, H / im.naturalHeight), [x, y] = pos.split(' ').map(v => parseFloat(v) / 100); c.canvas.vue = [W / im.naturalWidth / s, H / im.naturalHeight / s, x, y]; c.drawImage(im, (W - im.naturalWidth * s) * x, (H - im.naturalHeight * s) * y, im.naturalWidth * s, im.naturalHeight * s); };
   function ombrer(c, zone, W, H, h) {
-    const L = zone.classList, d = (x1, y1, x2, y2, A) => { const g = c.createLinearGradient(x1, y1, x2, y2); A.forEach(([k, v]) => g.addColorStop(k, v)); c.fillStyle = g; c.fillRect(0, 0, W, H); };
-    if (L.contains('ouverture')) d(0, H * .76, 0, H, [[0, '#0e0b0c00'], [.7, '#0e0b0cd9'], [1, '#0e0b0cf2']]);
-    else if (L.contains('bas')) d(0, H * .5, 0, H, [[0, '#0a071400'], [.6, '#0a0714b0'], [1, '#0a0714e8']]);
+    const L = zone.classList; if (!L.contains('bas')) return; const d = (x1, y1, x2, y2, A) => { const g = c.createLinearGradient(x1, y1, x2, y2); A.forEach(([k, v]) => g.addColorStop(k, v)); c.fillStyle = g; c.fillRect(0, 0, W, H); };
+    d(0, H * .5, 0, H, [[0, '#0a071400'], [.6, '#0a0714b0'], [1, '#0a0714e8']]);
   }
+  const pret = im => im.complete && im.naturalWidth ? Promise.resolve() : new Promise((ok, non) => { im.addEventListener('load', ok, { once: true }); im.addEventListener('error', non, { once: true }); });
+  const lettres = () => Promise.all([document.fonts.load('40px Fell'), document.fonts.load('italic 40px Fell'), document.fonts.load('16px Gelasio')]);
+  /* survol et clavier : le bouton est peint, on le repeint */
+  const reagir = (zone, f) => { for (const n of ['pointerover', 'pointerout', 'focusin', 'focusout']) zone.addEventListener(n, q => { if (q.target.closest('a')) requestAnimationFrame(f); }); };
   async function vitre(zone) {
-    const t = document.createElement('canvas'), c = t.getContext('2d', { alpha: false }), im = zone.querySelector('img'), hero = zone.classList.contains('ouverture'); t.setAttribute('aria-hidden', 'true');
-    let W, H, e, h, couleur = null, m = null, k = null, b = null, pret = false, tache = 0, dernier = null;
-    const charge = () => im.complete && im.naturalWidth ? Promise.resolve() : new Promise((ok, non) => { im.addEventListener('load', ok, { once: true }); im.addEventListener('error', non, { once: true }); });
+    if (zone.classList.contains('ouverture')) return ouverture(zone);
+    const t = document.createElement('canvas'), c = t.getContext('2d', { alpha: false }), im = zone.querySelector('img'); t.setAttribute('aria-hidden', 'true'); let W, H, e;
+    const peindre = () => { cadrer(c, im, W, H, getComputedStyle(im).objectPosition); ombrer(c, zone, W, H); ecrire(c, zone, e); t.version = (t.version || 0) + 1; };
+    async function installer() { im.loading = 'eager'; await pret(im); await lettres(); const w = zone.clientWidth, v = zone.clientHeight; e = Math.min(devicePixelRatio || 1, 2, 2560 / w); W = t.width = Math.round(w * e); H = t.height = Math.round(v * e); if (!t.isConnected) zone.querySelector('picture').after(t); peindre(); zone.classList.add('peinte'); }
+    let att, lw = innerWidth; addEventListener('resize', () => { if (innerWidth === lw) return; lw = innerWidth; clearTimeout(att); att = setTimeout(() => installer().catch(() => {}), 150); });
+    await installer(); reagir(zone, peindre);
+  }
+  /* l'accueil : verre.js mélange le film (couleur et encre dans la même vidéo), le masque du pinceau et le texte peint ici */
+  async function ouverture(zone) {
+    const pic = zone.querySelector('picture'), im = pic.querySelector('img');
+    if (calme || !document.documentElement.classList.contains('verre')) { /* sans verre, une image fixe en couleur suffit */ pic.querySelectorAll('source').forEach(q => { q.srcset = q.srcset.replace('-encre', ''); }); im.src = im.src.replace('-encre', ''); return; }
+    const t = document.createElement('canvas'), c = t.getContext('2d'), m = document.createElement('canvas'), k = m.getContext('2d'), film = document.createElement('video'); t.setAttribute('aria-hidden', 'true');
+    film.muted = film.loop = film.playsInline = true; film.preload = 'auto'; film.setAttribute('muted', ''); film.setAttribute('playsinline', '');
+    let W, H, e, h = null, double = null, vu = -1, avant = 0, seche = false, dernier = null, b = null, essai = 0;
+    const S = t.scene = { masque: m, neuve: false, traces: false, sens: false, source: () => vu >= 0 ? film : double,
+      avancer(s) { const dt = Math.min(.05, s - avant); avant = s; if (film.paused && film.readyState > 2 && s > essai) { essai = s + 1; film.play().catch(() => {}); } if (film.readyState > 2 && film.currentTime !== vu && !film.seeking) { vu = film.currentTime; S.neuve = true; }
+        if (seche > 0) { k.globalCompositeOperation = 'destination-out'; k.fillStyle = `rgba(0,0,0,${Math.max(.012, dt * .62)})`; k.fillRect(0, 0, m.width, m.height); seche -= dt; if (seche <= 0) k.clearRect(0, 0, m.width, m.height); S.traces = true; } },
+      dormir() { if (!film.paused) film.pause(); } };
     async function installer() {
-      im.loading = 'eager'; await charge(); await Promise.all([document.fonts.load('40px Fell'), document.fonts.load('italic 40px Fell'), document.fonts.load('16px Gelasio')]);
-      const n = haute(); if (hero && n !== h) couleur = await charger(n ? 'ouverture-haut.webp' : 'ouverture.webp'); h = n;
-      const w = zone.clientWidth, v = zone.clientHeight; e = Math.min(devicePixelRatio || 1, 2, 2560 / w); W = t.width = Math.round(w * e); H = t.height = Math.round(v * e);
-      if (hero) { m = document.createElement('canvas'); m.width = Math.round(W / 2); m.height = Math.round(H / 2); k = m.getContext('2d'); }
-      if (!t.isConnected) zone.querySelector('picture').after(t); pret = true; if (hero) signature(calme ? 1 : 0); peindre(); zone.classList.add('peinte');
+      await pret(im); await lettres(); const n = haute(); const w = zone.clientWidth, v = zone.clientHeight; e = Math.min(devicePixelRatio || 1, 2, 2560 / w);
+      if (n !== h) { const x = n ? '-haut' : '', [A, B] = await Promise.all([charger(`ouverture${x}.webp`), charger(`ouverture${x}-encre.webp`)]); double = document.createElement('canvas'); double.width = A.width * (n ? 2 : 1); double.height = A.height * (n ? 1 : 2); const d = double.getContext('2d'); d.drawImage(A, 0, 0); d.drawImage(B, n ? A.width : 0, n ? 0 : A.height); S.vue = [A.width, A.height]; S.sens = n; vu = -1; S.neuve = true; film.src = racine.replace('images/', 'video/') + `ouverture${x}.mp4`; film.load(); }
+      W = t.width = Math.round(w * e); H = t.height = Math.round(v * e); const [iw, ih] = S.vue, s = Math.max(w / iw, v / ih), [x, y] = getComputedStyle(im).objectPosition.split(' ').map(q => parseFloat(q) / 100); t.vue = [w / iw / s, v / ih / s, x, y];
+      if (m.width !== Math.round(w / 3) || h === null) { m.width = Math.round(w / 3); m.height = Math.round(v / 3); if (h === null) { k.fillStyle = '#000'; k.fillRect(0, 0, m.width, m.height); } S.traces = true; }
+      const neuf = h === null; h = n; if (!t.isConnected) pic.after(t); peindre(); zone.classList.add('peinte'); if (neuf) inonder();
     }
-    let u = null, x = null;
-    function peindre() {
-      tache = 0; if (!pret) return; const pos = getComputedStyle(im).objectPosition; cadrer(c, im, W, H, pos);
-      if (hero) { u = u || document.createElement('canvas'); if (u.width !== W || u.height !== H) { u.width = W; u.height = H; x = u.getContext('2d'); }
-        x.globalCompositeOperation = 'copy'; cadrer(x, couleur, W, H, pos); x.globalCompositeOperation = 'destination-in'; x.drawImage(m, 0, 0, W, H);
-        /* le titre reste sur le papier */
-        x.globalCompositeOperation = 'destination-out'; const g = h ? x.createLinearGradient(0, H * .40, 0, H * .50) : x.createLinearGradient(W * .46, 0, W * .60, 0); g.addColorStop(0, '#000'); g.addColorStop(1, '#0000'); x.fillStyle = g; x.fillRect(0, 0, W, h ? H : H * .58);
-        c.drawImage(u, 0, 0); }
-      ombrer(c, zone, W, H, h); ecrire(c, zone, e); t.version = (t.version || 0) + 1;
-    }
-    const demander = () => { tache = tache || requestAnimationFrame(peindre); };
-    /* les premiers coups de pinceau se donnent seuls */
-    const TRAITS = [[.98, .10, .56, .34, .30], [.54, .44, 1.02, .30, .30], [1.02, .56, .40, .66, .28], [.36, .84, .98, .74, .24]], TRAITSH = [[1.02, .48, .25, .55, .16], [.10, .66, 1.05, .56, .18], [1.02, .74, .20, .82, .18]];
-    function signature(fini) {
-      const T = h ? TRAITSH : TRAITS, w = m.width, v = m.height, t0 = performance.now() + 350;
-      const pas = n => { let reste = false; T.forEach((q, i) => { const p = fini ? 1 : Math.max(0, Math.min(1, (n - t0 - i * 330) / 420)); if (p < 1) reste = true; if (p > 0) coup(k, b, q[0] * w, q[1] * v, q[2] * w, q[3] * v, q[4] * v, 1 - Math.pow(1 - p, 2)); }); demander(); if (reste) requestAnimationFrame(pas); };
+    const peindre = () => { c.clearRect(0, 0, W, H); ecrire(c, zone, e); t.version = (t.version || 0) + 1; };
+    /* la page s'ouvre à l'encre, puis la couleur arrive à grands coups de pinceau */
+    function inonder() {
+      const w = m.width, v = m.height, n = w > v ? 6 : 9, t0 = performance.now() + 500; b = b || null;
+      const pas = q => { let reste = false; k.globalCompositeOperation = 'destination-out'; for (let i = 0; i < n; i++) { const p = Math.max(0, Math.min(1, (q - t0 - i * 130) / 420)); if (p < 1) reste = true; if (!p) continue; const y = (i + .5) / n * v * 1.15 - v * .05, g = i % 2, d = w * .08; coup(k, b, g ? -d : w + d, g ? y + v * .12 : y - v * .12, g ? w + d : -d, g ? y - v * .12 : y + v * .12, v / n * 2.3, 1 - (1 - p) ** 2); } S.traces = true; if (reste) requestAnimationFrame(pas); else seche = 2.2; };
       requestAnimationFrame(pas);
     }
-    if (hero) { b = await pinceau;
-      zone.addEventListener('pointermove', q => { if (!m) return; const r = zone.getBoundingClientRect(), X = (q.clientX - r.left) / r.width * m.width, Y = (q.clientY - r.top) / r.height * m.height;
-        if (dernier) { if (Math.hypot(X - dernier[0], Y - dernier[1]) < 8) return; coup(k, b, dernier[0], dernier[1], X, Y, Math.min(m.height, m.width) * .15, 1); demander(); } dernier = [X, Y]; });
-      for (const n of ['pointerleave', 'pointerdown']) zone.addEventListener(n, () => { dernier = null; }); }
-    let att, lw = innerWidth; addEventListener('resize', () => { if (innerWidth === lw || !pret) return; lw = innerWidth; clearTimeout(att); att = setTimeout(() => installer().catch(() => {}), 150); });
-    await installer();
+    b = await pinceau; await installer(); reagir(zone, peindre);
+    zone.addEventListener('pointermove', q => { const r = zone.getBoundingClientRect(), X = (q.clientX - r.left) / r.width * m.width, Y = (q.clientY - r.top) / r.height * m.height;
+      if (dernier) { if (Math.hypot(X - dernier[0], Y - dernier[1]) < 5) return; k.globalCompositeOperation = 'source-over'; coup(k, b, dernier[0], dernier[1], X, Y, Math.min(m.height, m.width) * .26, 1); S.traces = true; seche = 2.2; } dernier = [X, Y]; });
+    for (const n of ['pointerleave', 'pointerdown']) zone.addEventListener(n, () => { dernier = null; });
+    let att, lw = innerWidth; addEventListener('resize', () => { if (innerWidth === lw) return; lw = innerWidth; clearTimeout(att); att = setTimeout(() => installer().catch(() => {}), 150); });
   }
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver(L => L.forEach(x => { if (x.isIntersecting) { io.unobserve(x.target); vitre(x.target).catch(() => {}); } }), { rootMargin: '1600px 0px' }); document.querySelectorAll('.vitre').forEach(v => io.observe(v)); }
 
