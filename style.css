@@ -350,6 +350,7 @@ button.lien{background:none;border:0;padding:0;color:inherit;text-decoration:und
 .mot h3{font-size:clamp(2.2rem,min(3.7vw,7vh),4rem);line-height:.92;letter-spacing:-.02em;margin-bottom:.35em}
 .mot p{max-width:19em;font-size:1.12rem;line-height:1.45}
 .mot .actions{margin-top:auto!important;padding-top:.9rem}
+.mot .trait{white-space:nowrap;font-size:min(1.4rem,1.9vw + .3rem);padding-right:2.1em}
 .mot .trait::after{content:"";position:absolute;inset:-60vh -60vw}
 .mot .lien{position:relative;z-index:1}
 @media (hover:hover) and (min-width:52.01rem){.phare:is(:hover,:focus-within){flex-grow:1.42}}
@@ -375,7 +376,7 @@ button.lien{background:none;border:0;padding:0;color:inherit;text-decoration:und
   .fil>.phares{height:auto;min-height:0}.triptyque{flex-direction:column;gap:0}
   .phare,.phare:first-child,.phare:last-child{flex:none;height:max(70vh,33rem);max-height:44rem;margin:0 0 calc(.55rem - 2.2rem);clip-path:polygon(0 2.2rem,100% 0,100% calc(100% - 2.2rem),0 100%)}
   .phare:first-child{clip-path:polygon(0 0,100% 0,100% calc(100% - 2.2rem),0 100%)}.phare:last-child{margin-bottom:0;clip-path:polygon(0 2.2rem,100% 0,100% 100%,0 100%)}
-  .tableau{width:100%}.mot,.phare:first-child .mot,.phare:last-child .mot{padding:0 var(--marge) 3.4rem;min-height:0}.mot h3{font-size:12vw}
+  .mot .trait{font-size:1.4rem}.tableau{width:100%}.mot,.phare:first-child .mot,.phare:last-child .mot{padding:0 var(--marge) 3.4rem;min-height:0}.mot h3{font-size:12vw}
   .fleur{padding:0 var(--marge) 3.4rem}.fleur canvas{width:calc(100% + 2*var(--marge));margin-left:calc(-1*var(--marge));height:112vw}
 }
 @media (min-width:52.01rem) and (max-width:75rem){.chapitres{grid-template-columns:repeat(3,1fr)}}

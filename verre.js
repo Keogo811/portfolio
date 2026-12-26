@@ -140,7 +140,7 @@
 
   /* une vitre intacte : la même image, sans une fente */
   const plein = g.createBuffer(); let temps = 0;
-  const VENT = { ouverture: [1, [8, 9, 10, 11], [8, 9, 10, 11]], ia: [2, [.47, .56, 2, 3], [.40, .55, 2, 3]], web: [3, [8, 9, 10, 11], [9, 10, 11, 12]], ecriture: [4, [.66, .78, 2, 3], [.60, .75, 2, 3]], jeux: [5, [8, 9, 10, 11], [8, 9, 10, 11]] };
+  const VENT = { accueil: [1, [8, 9, 10, 11], [8, 9, 10, 11]], ia: [2, [.47, .56, 2, 3], [.40, .55, 2, 3]], web: [3, [8, 9, 10, 11], [9, 10, 11, 12]], ecriture: [4, [.66, .78, 2, 3], [.60, .75, 2, 3]], jeux: [5, [8, 9, 10, 11], [8, 9, 10, 11]] };
   function vivre(v) { const c = v.vitre.querySelector('canvas'), q = c.vue || [1, 1, .5, .5], n = VENT[v.vitre.dataset.large] || VENT.web, h = matchMedia('(max-aspect-ratio: 1/1)').matches; g.useProgram(verre.p); g.uniform4f(verre.u.Z, ...q); g.uniform4f(verre.u.B, ...n[h ? 2 : 1]); g.uniform1f(verre.u.K, h && n[0] !== 4 && n[0] !== 1 ? (n[0] === 3 ? 3 : 1) : n[0]); g.uniform1f(verre.u.T, temps); }
   function reposer(v, haut) {
     const w = v.vitre.clientWidth, h = v.vitre.clientHeight, S = []; for (const [x, y] of [[0, 0], [w, 0], [0, h], [w, h]]) S.push(x, y, w / 2, h / 2, .5, .5, .5, .5, 999);
