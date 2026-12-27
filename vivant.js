@@ -1,6 +1,6 @@
 /* Ce qui bouge. Aucun framework.
    1. FILMS   : chaque image fixe cache une courte boucle, chargée et jouée seulement quand on la voit.
-   2. TABLEAUX: les quatre modes de Ruins Wrath, fond et personnages sur deux plans.
+   2. TABLEAUX: les quatre modes de Ruins Wrath, filmés comme sur l'accueil du jeu, et ses cinq titans.
    3. LA FLEUR: une Lycoris radiata dessinée trait par trait, qui s'ouvre quand on descend. */
 (() => {
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -19,13 +19,28 @@
   }
 
   /* ---------- 2. les tableaux ---------- */
+  const lire = v => { if (calme || !v) return; if (!v.src) { v.src = v.dataset.film; v.muted = true; v.addEventListener('playing', () => v.classList.add('la'), { once: true }); } v.play().catch(() => {}); };
+  /* prévient quand un bloc entre dans l'écran ou en sort */
+  const surveiller = (e, f) => new IntersectionObserver(L => f(L[L.length - 1].isIntersecting), { rootMargin: '80px 0px' }).observe(e);
   const scene = document.getElementById('scene');
   if (scene) {
-    const P = [...scene.querySelectorAll('.plan')], B = [...scene.querySelectorAll('.choix button')];
-    const charger = p => p.querySelectorAll('[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); });
-    B.forEach((b, i) => { b.addEventListener('click', () => { charger(P[i]); P.forEach((p, j) => p.classList.toggle('la', j === i)); B.forEach((q, j) => q.setAttribute('aria-pressed', j === i)); }); b.addEventListener('pointerenter', () => charger(P[i])); });
-    let x = 0, y = 0; if (!calme) quandVu(scene, (t, dt) => { const r = scene.getBoundingClientRect(), k = 1 - Math.exp(-dt * 5); x = mix(x, borne((sx - r.left) / r.width * 2 - 1, -1, 1) + Math.sin(t / 2600) * .16, k); y = mix(y, borne((sy - r.top) / r.height * 2 - 1, -1, 1) * .45 - borne(r.top / r.height, -1, 1) * .7, k); scene.style.setProperty('--mx', x.toFixed(3)); scene.style.setProperty('--my', y.toFixed(3)); });
+    const P = [...scene.querySelectorAll('.plan')], B = [...scene.querySelectorAll('.choix button')]; let n = 0, la = false;
+    const montrer = i => { n = i; const g = P[i].querySelector('img'); if (g.dataset.src) { g.src = g.dataset.src; g.removeAttribute('data-src'); } P.forEach((p, j) => { p.classList.toggle('la', j === i); const v = p.querySelector('video'); if (j === i && la) lire(v); else if (v.src) v.pause(); }); B.forEach((q, j) => q.setAttribute('aria-pressed', j === i)); };
+    B.forEach((b, i) => b.addEventListener('click', () => montrer(i))); surveiller(scene, v => { la = v; montrer(n); });
+    let x = 0, y = 0; if (!calme) quandVu(scene, (t, dt) => { const r = scene.getBoundingClientRect(), k = 1 - Math.exp(-dt * 5); x = mix(x, borne((sx - r.left) / r.width * 2 - 1, -1, 1), k); y = mix(y, borne((sy - r.top) / r.height * 2 - 1, -1, 1) * .45, k); scene.style.setProperty('--mx', x.toFixed(3)); scene.style.setProperty('--my', y.toFixed(3)); });
   }
+
+  /* ---------- 2 bis. les titans : celui qu'on regarde s'ouvre ; sans personne, ils se suivent ---------- */
+  const rang = document.getElementById('colosses');
+  if (rang) {
+    const C = [...rang.children]; let n = 0, la = false, touche = false;
+    const ouvrir = i => { n = i; C.forEach((c, j) => { c.setAttribute('aria-expanded', j === i); const v = c.querySelector('video'); if (j === i && la) lire(v); else if (v.src) v.pause(); }); };
+    C.forEach((c, i) => { const v = c.querySelector('video'); c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && n !== i) { touche = true; ouvrir(i); } }); c.addEventListener('click', () => { touche = true; ouvrir(i); }); c.addEventListener('focus', () => { if (c.matches(':focus-visible') && n !== i) { touche = true; ouvrir(i); } });
+      v.addEventListener('ended', () => { if (!la || n !== i) return; if (touche) { v.currentTime = 0; lire(v); } else { const s = (i + 1) % C.length, w = C[s].querySelector('video'); if (w.src) w.currentTime = 0; ouvrir(s); } }); });
+    rang.addEventListener('pointerleave', () => { touche = false; }); surveiller(rang, v => { la = v; ouvrir(n); });
+  }
+  /* le jeu en ligne contient-il déjà les huit chapitres ? la phrase de la page suit toute seule */
+  if (scene) new IntersectionObserver((L, o) => { if (!L.some(x => x.isIntersecting)) return; o.disconnect(); fetch('https://keogo811.github.io/Ruins-Wrath/src/titans.js', { method: 'HEAD' }).then(r => { if (r.ok) document.documentElement.classList.add('jeu-a-jour'); }).catch(() => {}); }, { rootMargin: '1200px 0px' }).observe(scene);
 
   /* ---------- 3. la fleur ---------- */
   const fleur = document.getElementById('fleur');

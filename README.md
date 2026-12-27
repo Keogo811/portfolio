@@ -11,7 +11,8 @@ Ma page personnelle : https://keogo811.github.io/portfolio/
 - `encre.js` : l'accueil et son pinceau, les cases qui se peignent, les fleurs, la musique
 - `verre.js` : le miroir brisé, le vent dans les images et les pétales, en WebGL
 - `vivant.js` : les gravures et les extraits animés, les tableaux de Ruins Wrath, la Lycoris radiata
-- `phares.js` : les tableaux vivants des trois projets phares
+- `phares.js` : les visuels des trois projets phares
+- `aegins.js` et `aegins/` : les visages d'AEGINS en direct, avec le moteur 3D du projet
 - `guet.js` : « Un, deux, trois », le mini-jeu, filmé dans le moteur de Ruins Wrath
 - `images/`, `video/`, `son/`, `polices/`, `cv/`
 
@@ -26,4 +27,4 @@ Puis ouvrir http://localhost:8000.
 ## Crédits
 
 Textes, histoires, univers et direction : Keogo (Hugo Kingkeomanivong). Code écrit avec Claude.
-Les visuels viennent de mes projets. Les petites gravures (arcs et goûts) sont des dessins originaux faits pour cette page, avec Claude. Polices IM Fell French Canon et Gelasio, sous licence OFL (voir `polices/`).
+Les visuels viennent de mes projets. Les petites gravures (arcs et goûts) sont des dessins originaux faits pour cette page, avec Claude. Les visages d'AEGINS partent du modèle de base de MakeHuman (CC0), retravaillé. Polices IM Fell French Canon et Gelasio, sous licence OFL (voir `polices/`).
