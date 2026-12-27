@@ -155,8 +155,13 @@
   })();
 
   /* ---------- 4. musique ---------- */
-  const son = document.querySelector('#son'); let a = null;
-  if (son) son.onclick = () => { if (!a) { a = new Audio(son.dataset.src); a.loop = true; a.volume = .5; } const joue = a.paused; joue ? a.play().catch(() => {}) : a.pause(); son.setAttribute('aria-pressed', joue); };
+  const son = document.querySelector('#son'); let a = null, kaion = false;
+  if (son) {
+    const etat = v => son.setAttribute('aria-pressed', v);
+    son.onclick = () => { if (kaion) { dispatchEvent(new Event('kaion-silence')); return; } if (!a) { a = new Audio(son.dataset.src); a.loop = true; a.volume = .5; } const joue = a.paused; joue ? a.play().catch(() => {}) : a.pause(); etat(joue); };
+    /* une seule musique à la fois : quand une chanson de Kaion joue, ce bouton sert à la couper */
+    addEventListener('kaion', e => { kaion = e.detail; if (kaion && a) a.pause(); etat(kaion); });
+  }
 
   /* la vidéo ne tourne que lorsqu'on la voit */
   const v = document.querySelector('.film video:not([controls])'); if (v) { if (calme) { v.controls = true; } else new IntersectionObserver(E => E.forEach(e => e.isIntersecting ? v.play().catch(() => { v.controls = true; }) : v.pause()), { threshold: .2 }).observe(v); }

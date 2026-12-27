@@ -228,6 +228,33 @@ details p{font-size:1.04rem;line-height:1.6;margin-top:.7rem;padding-left:1.1rem
 .horizon li{padding:.62em 0 .68em;border-bottom:1px solid #d8b86a33;line-height:1.4;max-width:none}.horizon li:last-child{border:0}
 .preuve{align-self:start}.preuve ul{list-style:none;padding:0;margin:1.1rem 0 1.5rem;display:grid;gap:.45rem}.bandeau .preuve h3{margin:0 0 .5em}
 .phare .mot p strong{display:block;color:#fbf3e6;font-size:1.12em;line-height:1.3;margin-bottom:.2em}
+/* Kaion : une double page. À gauche le papier, à droite l'encre où la musique fleurit */
+.kaion{position:relative;left:50%;width:100vw;max-width:none!important;margin:clamp(5rem,15vh,9rem) 0 0 -50vw!important;display:grid;grid-template-columns:1.08fr 1fr;min-height:calc(var(--ecran) - var(--nav));scroll-margin-top:-1rem;border-top:1px solid #1b1413}
+.k-papier{padding:clamp(2rem,5.6vh,4.4rem) clamp(1.6rem,4vw,4rem) clamp(1rem,2.4vh,2.4rem) max(var(--marge),calc(50vw - 38rem));display:flex;flex-direction:column;align-items:flex-start}
+.kaion h2{font-size:clamp(4rem,9.6vw,8.4rem);letter-spacing:-.03em;line-height:.8;margin:0 0 0 -.03em}
+.kaion h2+.accroche{margin:.8em 0 .8em}.k-papier>p:not(.accroche){max-width:32em}
+.k-jardin{margin-top:auto;padding-top:clamp(1.4rem,3.4vh,3rem);width:100%}.k-jardin h3{font-size:1.5rem;line-height:1.1;margin:0;padding-top:.9rem;border-top:1px solid #1b141366}
+.k-jardin>div{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.k-jardin button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;background:none;border:0;padding:.3rem .2rem .45rem;color:inherit;font:inherit;cursor:pointer;text-align:center;line-height:1.3;border-bottom:3px solid transparent;transition:border-color .25s}
+.k-jardin [aria-pressed=true]{border-color:var(--sang)}
+.k-jardin b{display:block;font:400 1.22rem/1.25 Fell,"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",Georgia,serif}.k-jardin button>span:last-child{font-size:.95rem;font-style:italic;color:#5c4d48}
+.bouton-fleur{display:block;position:relative;width:min(100%,8.6rem,15vh);margin:0 auto .3rem;transition:transform .6s cubic-bezier(.2,.9,.3,1)}.bouton-fleur canvas{width:100%;height:auto}.bouton-fleur img{position:absolute;inset:27%;width:46%;height:46%;border-radius:50%;object-fit:cover}
+.k-jardin button:hover .bouton-fleur{transform:rotate(14deg) scale(1.05)}.k-jardin button:hover img{transform:rotate(-14deg)}.k-jardin img{transition:transform .6s cubic-bezier(.2,.9,.3,1)}
+.k-encre{position:relative;overflow:hidden;color:#eadfcd;background:radial-gradient(circle at 50% 38%,#3a1015 0,#1b0e11 38%,#0e0b0c 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.4rem 1.6rem 1.8rem;transition:background-color .6s;--f:min(43vw,calc(var(--ecran) - var(--nav) - 15.5rem),44rem)}
+.k-fleur{width:var(--f);height:var(--f);border-radius:50%;cursor:pointer;touch-action:pan-y}.k-fleur canvas{width:100%;height:100%}
+.k-tige{position:relative}
+.k-coeur{position:absolute;left:50%;top:50%;width:calc(var(--f)*.445);height:calc(var(--f)*.445);border:0;padding:0;border-radius:50%;overflow:hidden;cursor:pointer;background:#0e0b0c;transform:translate(-50%,-50%) scale(var(--bat,1))}
+.k-coeur img{width:100%;height:100%;object-fit:cover;transition:filter .3s}
+.k-coeur i{position:absolute;left:50%;top:50%;width:4.6rem;height:4.6rem;border-radius:50%;background:#eadfcd;transform:translate(-50%,-50%);transition:opacity .3s,transform .3s;box-shadow:0 0 2rem #0009}
+.k-coeur i::before{content:"";position:absolute;left:39%;top:29%;width:33%;height:42%;background:#120d0d;clip-path:polygon(0 0,100% 50%,0 100%)}
+.joue .k-coeur i{opacity:0}.joue .k-coeur i::before{left:33%;width:34%;clip-path:polygon(0 0,34% 0,34% 100%,66% 100%,66% 0,100% 0,100% 100%,0 100%)}
+.joue .k-coeur:is(:hover,:focus-visible) i{opacity:1}.k-coeur:hover i{transform:translate(-50%,-50%) scale(1.08)}
+.attend .k-coeur i{animation:attend 1.1s ease-in-out infinite alternate}@keyframes attend{to{opacity:.35}}
+.k-dit{text-align:center;max-width:34rem;margin-top:.8rem}.k-dit p{margin:0}
+.k-titre{font:400 clamp(1.7rem,2.6vw,2.4rem)/1.15 Fell,"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",Georgia,serif;color:#fbf3e6}
+.k-sous{font:italic 1.2rem/1.35 Fell,Georgia,serif;color:#ff8a80}.k-temps{font-size:1rem;color:#c3b4a3;font-variant-numeric:tabular-nums}
+.k-etat{color:#ffd9a0;font-size:1.05rem}.k-dit .k-aide{margin-top:.55rem;color:#c3b4a3;font-size:1rem;line-height:1.45;text-wrap:balance}
+.fil>.k-suite{margin-top:clamp(4rem,11vh,7rem)}.k-suite details{margin-top:clamp(2rem,5vh,3rem)}
 .mots{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;margin:1.3rem 0 .9rem!important;flex:1;min-height:3.2rem}
 .mots i{width:1.35rem;height:5px;background:#8fcdf2}.mots i:nth-child(3n){width:.8rem}.mots i:nth-child(5n){width:2rem}
 .points{display:grid;grid-template-columns:repeat(48,1fr);gap:.55rem .3rem;margin-bottom:1.8rem}
@@ -436,6 +463,7 @@ button.lien{background:none;border:0;padding:0;color:inherit;text-decoration:und
   .soeurs{padding:1.1rem var(--marge) 0;gap:.9rem}.soeurs button{flex:1;min-height:2.8rem}.soeurs img{display:none}
   .parole{padding:1.4rem var(--marge) 1.8rem}.fil-dit{flex:none;height:14rem}.fil-dit p{font-size:1.2rem}
   .horizon{grid-template-columns:1fr}.horizon section{padding:0 0 1.8rem 1.8rem;margin-left:.6rem;border-top:0;border-left:3px solid var(--or)}.horizon .proche{border-top:0;border-left:3px dashed #d8b86ab3}.horizon .loin{border-top:0;border-left:3px dotted #d8b86a80;padding-bottom:0}.horizon section::before{margin:0;top:.35rem;left:-1.5px;transform:translateX(-50%)}
+  .kaion{grid-template-columns:1fr;min-height:0}.k-papier{padding:2.4rem var(--marge) 1.6rem}.k-jardin>div{gap:.3rem}.k-jardin b{font-size:1rem}.k-jardin b[lang]{font-size:.94rem;white-space:nowrap}.bouton-fleur{width:min(100%,7.6rem)}.k-jardin button>span:last-child{font-size:.84rem;line-height:1.25;display:block}.k-encre{--f:min(94vw,62vh);padding:1rem var(--marge) 2.2rem}
   .fleur{grid-template-columns:1fr}
   .guet{height:150vw;max-height:calc(var(--ecran) - var(--nav));min-height:0}.guet>img{object-position:66% 42%}
   .regle{top:auto;bottom:1.6rem;transform:none;left:var(--marge);right:var(--marge);max-width:none}.regle h3{font-size:14vw}.guet[data-etat=attente]::after,.guet[data-etat=gagne]::after,.guet.fixe::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0a0709 0,#0a0709d9 38%,#0a070900 66%)}

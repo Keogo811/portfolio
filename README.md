@@ -13,6 +13,7 @@ Ma page personnelle : https://keogo811.github.io/portfolio/
 - `vivant.js` : les gravures et les extraits animés, les tableaux de Ruins Wrath, la Lycoris radiata
 - `phares.js` : les visuels des trois projets phares
 - `aegins.js` et `aegins/` : les visages d'AEGINS en direct, avec le moteur 3D du projet
+- `kaion.js` et `kaion/` : trois chansons jouées depuis Kaion, avec la fleur dessinée par le code du projet
 - `guet.js` : « Un, deux, trois », le mini-jeu, filmé dans le moteur de Ruins Wrath
 - `images/`, `video/`, `son/`, `polices/`, `cv/`
 
