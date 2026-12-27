@@ -217,6 +217,17 @@ details p{font-size:1.04rem;line-height:1.6;margin-top:.7rem;padding-left:1.1rem
 .bandeau .parole .note{font-size:.98rem;max-width:none;margin:0}.voix{background:none;border:0;border-bottom:1px solid;padding:0;color:var(--or);font:inherit;cursor:pointer;margin-right:.5em}.voix[aria-pressed=true]{color:var(--ton)}
 .veillee button:focus-visible{outline:3px solid var(--ton);outline-offset:3px}
 .bandeau .apres{margin-top:clamp(2.6rem,8vh,4.6rem)}.tableau-de-bord{margin:clamp(2.6rem,7vh,4rem) auto 0;max-width:64rem}.tableau-de-bord img{display:block;width:100%;height:auto}.tableau-de-bord+.deux{margin-top:clamp(2.6rem,7vh,4rem)}
+.bandeau .chapo{font-size:1.25rem;max-width:none;text-wrap:balance;margin:-.4rem 0 clamp(2rem,5vh,3rem)}
+/* du fait vers l'horizon : la ligne se défait, le point se vide */
+.horizon{display:grid;grid-template-columns:1.1fr 1fr 1fr}
+.horizon section{position:relative;padding:2rem clamp(1.2rem,2.6vw,2.6rem) 0 0;border-top:3px solid var(--or)}
+.horizon .proche{border-top:3px dashed #d8b86ab3}.horizon .loin{border-top:3px dotted #d8b86a80}
+.horizon section::before{content:"";position:absolute;top:0;left:0;width:1.15rem;height:1.15rem;margin-top:-1.5px;transform:translateY(-50%);border:2px solid var(--or);border-radius:50%;background:var(--or)}
+.horizon .proche::before{background:linear-gradient(90deg,var(--or) 50%,#12101c 50%)}.horizon .loin::before{background:#12101c}
+.horizon h4{font-size:2.1rem;line-height:1.05;margin:0 0 .5em}.horizon ul{list-style:none;padding:0;margin:0}
+.horizon li{padding:.62em 0 .68em;border-bottom:1px solid #d8b86a33;line-height:1.4;max-width:none}.horizon li:last-child{border:0}
+.preuve{align-self:start}.preuve ul{list-style:none;padding:0;margin:1.1rem 0 1.5rem;display:grid;gap:.45rem}.bandeau .preuve h3{margin:0 0 .5em}
+.phare .mot p strong{display:block;color:#fbf3e6;font-size:1.12em;line-height:1.3;margin-bottom:.2em}
 .mots{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;margin:1.3rem 0 .9rem!important;flex:1;min-height:3.2rem}
 .mots i{width:1.35rem;height:5px;background:#8fcdf2}.mots i:nth-child(3n){width:.8rem}.mots i:nth-child(5n){width:2rem}
 .points{display:grid;grid-template-columns:repeat(48,1fr);gap:.55rem .3rem;margin-bottom:1.8rem}
@@ -424,6 +435,7 @@ button.lien{background:none;border:0;padding:0;color:inherit;text-decoration:und
   .visage{height:92vw;background:radial-gradient(circle at 50% 42%,var(--fond),#0f0d1900 72%)}.visage .halo{height:112%}.etat{position:absolute;left:0;right:0;top:auto;bottom:calc(100% - 92vw);padding:0 var(--marge)}.bandeau .etat h3{font-size:3.4rem}.humeur{font-size:1.35rem}.etat .bio{font-size:.95rem}
   .soeurs{padding:1.1rem var(--marge) 0;gap:.9rem}.soeurs button{flex:1;min-height:2.8rem}.soeurs img{display:none}
   .parole{padding:1.4rem var(--marge) 1.8rem}.fil-dit{flex:none;height:14rem}.fil-dit p{font-size:1.2rem}
+  .horizon{grid-template-columns:1fr}.horizon section{padding:0 0 1.8rem 1.8rem;margin-left:.6rem;border-top:0;border-left:3px solid var(--or)}.horizon .proche{border-top:0;border-left:3px dashed #d8b86ab3}.horizon .loin{border-top:0;border-left:3px dotted #d8b86a80;padding-bottom:0}.horizon section::before{margin:0;top:.35rem;left:-1.5px;transform:translateX(-50%)}
   .fleur{grid-template-columns:1fr}
   .guet{height:150vw;max-height:calc(var(--ecran) - var(--nav));min-height:0}.guet>img{object-position:66% 42%}
   .regle{top:auto;bottom:1.6rem;transform:none;left:var(--marge);right:var(--marge);max-width:none}.regle h3{font-size:14vw}.guet[data-etat=attente]::after,.guet[data-etat=gagne]::after,.guet.fixe::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0a0709 0,#0a0709d9 38%,#0a070900 66%)}

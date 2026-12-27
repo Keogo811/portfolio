@@ -8,6 +8,9 @@ if (scene) {
   const pause = ms => new Promise(r => setTimeout(r, ms)), borne = v => Math.max(-1, Math.min(1, v));
   let M = null, rig = null, dessin = null, toile = null, ornement = null, voix = null, qui = 'alice', tour = 0, vue = false, vu = false, avant = 0, dpr = 1.6, lent = 0, avecSon = false, reveil = 2;
 
+  /* l'heure et le temps passé sur la page sont vrais : rien n'est enregistré */
+  const fr = document.documentElement.lang === 'fr', enPlein = () => { const h = new Date().getHours(); return h > 5 && h < 18; };
+  const remplir = t => t.replace('{h}', () => { const d = new Date(), m = String(d.getMinutes()).padStart(2, '0'); return fr ? `${d.getHours()}\u00a0h\u00a0${m}` : `${d.getHours()}:${m}`; }).replace('{d}', () => { const n = Math.round(performance.now() / 60000); return n < 2 ? (fr ? 'une minute' : 'a minute') : fr ? `${n}\u00a0minutes` : `${n} minutes`; });
   const humeur = (n, f = 1) => { rig?.humeur(n, f); reveil = 2; $('.humeur').textContent = J.humeurs[n]; };
   /* une ligne du dialogue ; on garde les deux derniers échanges */
   const ligne = (cl, nom, texte) => { const d = document.createElement('div'), b = document.createElement('b'), p = document.createElement('p'); d.className = cl; b.textContent = nom; p.textContent = texte; d.append(b, p); fil.append(d); while (fil.children.length > 6) fil.firstChild.remove(); return d; };
@@ -16,7 +19,8 @@ if (scene) {
     ligne('toi', J.toi, q); humeur('pensive', 1); await pause(calme ? 0 : 900); if (moi !== tour) return;
     const d = ligne('elle', e.nom, ''), p = d.querySelector('p');
     if (!r.t.length) { d.classList.add('silence'); p.textContent = J.silence; humeur('retrait', 1); await pause(700); }
-    for (const [texte, h] of r.t) {
+    for (const [soir, h, jour] of r.t) {
+      const texte = remplir(jour && enPlein() ? jour : soir);
       humeur(h, 1); if (calme) { p.append(texte + ' '); continue; }
       rig?.parler(true); const n = document.createTextNode(''); p.append(n); const Y = M ? M.syllabes(texte) : [], monte = /\?\s*$/.test(texte); let y = 0;
       for (let i = 0; i < texte.length; i += 2) { if (moi !== tour) { n.data = texte; rig?.parler(false); return; } while (y < Y.length && Y[y].i < i) y++; if (y < Y.length && Y[y].i < i + 2) { if (avecSon) voix?.chanter(Y[y], h, y >= Y.length - 2 ? (monte ? 4 : -2) : 0); y++; } n.data = texte.slice(0, i + 2); await pause(/[,;:]/.test(texte[i]) ? 130 : 46); }
