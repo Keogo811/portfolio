@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="fr" href="https://keogo811.github.io/portfolio/"><link rel="alternate" hreflang="en" href="https://keogo811.github.io/portfolio/en/">
 <link rel="icon" href="images/icone.png" type="image/png">
 <link rel="preload" href="polices/fell.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <nav class="chemin" aria-label="Parties">
@@ -184,8 +184,11 @@
         <div><p>Elle marche devant, sa torche à la main. Elle s’ennuie, elle remarque tes blessures, elle ne dit jamais deux fois la même chose. <strong>Quand elles sont deux, regarde deux fois.</strong></p>
         <details><summary>Sous le capot</summary><p>TypeScript et Three.js, sans moteur de jeu. Les lieux sont bâtis par le code au lancement, et les monstres sculptés par des scripts Python à partir de mes modèles de Ruins Wrath. Tout tient dans un seul fichier. Je suis l’auteur et le réalisateur, une IA écrit le code sous ma direction.</p></details>
         <p class="actions"><a class="trait" href="https://keogo811.github.io/Low-Ruins-Remastered/"><span>Jouer</span></a> <a class="lien" href="https://github.com/Keogo811/Low-Ruins-Remastered">Lire le code</a></p><p class="note">Gratuit, sur ordinateur, clavier et souris. Environ 40 Mo. Sursauts, sons forts, flashs et sang.</p></div></div>
+      <section class="betes" id="betes" aria-labelledby="titre-betes"><div class="betes-tete"><h3 id="titre-betes">Ce qui t’attend en bas</h3><p>Les monstres de l’original, sculptés de nouveau. Choisis-en un.</p></div>
+        <div class="betes-corps"><figure class="bete"><div class="cadre"><img src="images/bete-veilleur.webp" alt="Le Veilleur" width="1120" height="630" loading="lazy" decoding="async"><video data-base="video/bete-" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><figcaption aria-live="polite"><b>Le Veilleur</b><span>« N’aie pas peur », dit-il. Il est plus grand que cette salle. Il ne vient pas pour toi.</span></figcaption></figure>
+        <div class="portes" role="group" aria-label="Choisir un monstre"><button type="button" data-bete="veilleur" data-mot="« N’aie pas peur », dit-il. Il est plus grand que cette salle. Il ne vient pas pour toi." aria-pressed="true"><img src="images/bete-veilleur-p.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span>Le Veilleur</span></button><button type="button" data-bete="couseuse" data-mot="Elle a cousu ensemble ce qu’elle a trouvé." aria-pressed="false"><img src="images/bete-couseuse-p.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span>La Couseuse</span></button><button type="button" data-bete="vitrier" data-mot="À l’œil, il n’y a rien. Dans l’éclat de miroir, si. Il ne bouge que si tu bouges." aria-pressed="false"><img src="images/bete-vitrier-p.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span>Le Vitrier</span></button><button type="button" data-bete="sonneur" data-mot="Il n’y voit rien. Il se cogne, et il écoute ce que la cloche lui répond." aria-pressed="false"><img src="images/bete-sonneur-p.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span>Le Sonneur</span></button><button type="button" data-bete="ronde" data-mot="Six sœurs, et les mains fondues ensemble. Elles prient de dos. Les visages, eux, ont fait demi-tour." aria-pressed="false"><img src="images/bete-ronde-p.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span>La Ronde</span></button><button type="button" data-bete="cou" data-mot="Un visage tout à fait normal. Elle te fait toujours face." aria-pressed="false"><img src="images/bete-cou-p.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span>Le Cou cassé</span></button></div></div></section>
       <figure class="compare" id="compare"><div class="cadre"><img src="images/lr-avant.webp" alt="L’original : une arche de cristaux roses aux formes simples" width="1440" height="810" loading="lazy" decoding="async"><img class="apres-lr" src="images/lrr-cristal.webp" alt="Le Remastered : la même arche, un sol mouillé, des centaines de cristaux" width="1440" height="810" loading="lazy" decoding="async"><span class="cote" aria-hidden="true">L’original</span><span class="cote droite" aria-hidden="true">Remastered</span><i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Comparer l’original et le Remastered"></div></figure>
-      <div class="deux texte"><p><strong>L’original est dépassé.</strong> Je l’ai terminé le 23 décembre 2026, en deux jours et dix-sept versions. Partout où le Remastered est refait, il est mieux : plus beau, plus dur, et il fait plus peur.</p>
+      <div class="deux texte"><p><strong>L’original est dépassé.</strong> Partout où le Remastered est refait, il est mieux : plus beau, plus dur, et il fait plus peur.</p>
         <div><p>Il reste en ligne pour une raison : lui seul raconte toute l’histoire, avec ses cinq arcs et ses deux fins.</p>
         <p class="actions"><a class="lien" href="https://keogo811.github.io/Low-Ruins/">Jouer à l’original</a> <a class="lien" href="https://github.com/Keogo811/Low-Ruins">Son code</a></p></div></div></article>
     <article class="recit" id="la-colonie"><h2>La Colonie</h2><p class="accroche">« L’éducation est <mark>la plus redoutable des armes</mark> de conquête. »</p>
@@ -257,12 +260,12 @@
 <canvas class="lycoris nuit haute" aria-hidden="true"></canvas>
 </main>
 <dialog id="vue"><button type="button">Fermer</button><img alt=""></dialog>
-<script src="verre.js?v=11"></script>
-<script src="encre.js?v=11"></script>
-<script src="phares.js?v=11" defer></script>
-<script src="vivant.js?v=11" defer></script>
-<script src="guet.js?v=11" defer></script>
-<script type="module" src="aegins.js?v=11"></script>
-<script type="module" src="kaion.js?v=11"></script>
+<script src="verre.js?v=12"></script>
+<script src="encre.js?v=12"></script>
+<script src="phares.js?v=12" defer></script>
+<script src="vivant.js?v=12" defer></script>
+<script src="guet.js?v=12" defer></script>
+<script type="module" src="aegins.js?v=12"></script>
+<script type="module" src="kaion.js?v=12"></script>
 </body>
 </html>

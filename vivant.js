@@ -89,3 +89,13 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   const o = new IntersectionObserver((L) => { if (!L[0].isIntersecting) return; o.disconnect(); const t0 = performance.now(), pas = (t) => { if (touche) return; const q = (t - t0) / 2600; if (q >= 1) return met(e.value = 50); met(50 + 34 * Math.sin(q * 2 * Math.PI) * (1 - q * .3)); requestAnimationFrame(pas); }; requestAnimationFrame(pas); }, { threshold: .6 }); o.observe(f);
 })();
+
+/* Les monstres : on en choisit un, il tourne dans sa salle. */
+(() => {
+  const S = document.getElementById('betes'); if (!S) return; const im = S.querySelector('.bete img'), v = S.querySelector('.bete video'), [nom, mot] = S.querySelectorAll('figcaption > *'), B = [...S.querySelectorAll('.portes button')];
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches; let qui = B[0].dataset.bete, vu = false; v.muted = true;
+  const jouer = () => { if (calme || !vu) return; const u = v.dataset.base + qui + '.mp4'; if (v.getAttribute('src') !== u) { v.classList.remove('la'); v.src = u; } v.play().catch(() => {}); };
+  v.addEventListener('playing', () => { if (v.getAttribute('src').endsWith(qui + '.mp4')) v.classList.add('la'); });
+  for (const b of B) b.addEventListener('click', () => { if (qui === b.dataset.bete) return; qui = b.dataset.bete; B.forEach((x) => x.setAttribute('aria-pressed', x === b)); v.classList.remove('la'); v.pause(); im.src = im.src.replace(/bete-[a-z]+\.webp/, `bete-${qui}.webp`); im.alt = nom.textContent = b.textContent; mot.textContent = b.dataset.mot; jouer(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver((L) => { vu = L[L.length - 1].isIntersecting; if (vu) jouer(); else v.pause(); }, { rootMargin: '80px 0px' }).observe(S.querySelector('.bete'));
+})();
