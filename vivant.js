@@ -79,3 +79,13 @@
     if (calme) { const f = () => dessiner(0, .016); f(); addEventListener('resize', f); } else quandVu(t, dessiner, '80px');
   }
 })();
+
+/* L'original et le Remastered : le trait suit la main. À la première vue, il se déplace un peu pour montrer qu'il bouge. */
+(() => {
+  const f = document.querySelector('#compare .cadre'); if (!f) return; const e = f.querySelector('input'); let touche = false;
+  const met = (v) => f.style.setProperty('--x', v + '%');
+  e.addEventListener('input', () => { touche = true; met(e.value); });
+  e.addEventListener('pointermove', (x) => { if (x.pointerType !== 'mouse' && !x.buttons) return; touche = true; const r = f.getBoundingClientRect(), v = Math.max(0, Math.min(100, (x.clientX - r.left) / r.width * 100)); e.value = v; met(v); });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const o = new IntersectionObserver((L) => { if (!L[0].isIntersecting) return; o.disconnect(); const t0 = performance.now(), pas = (t) => { if (touche) return; const q = (t - t0) / 2600; if (q >= 1) return met(e.value = 50); met(50 + 34 * Math.sin(q * 2 * Math.PI) * (1 - q * .3)); requestAnimationFrame(pas); }; requestAnimationFrame(pas); }, { threshold: .6 }); o.observe(f);
+})();

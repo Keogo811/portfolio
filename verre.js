@@ -68,8 +68,8 @@
    if(K<2.5){vec2 d=(i-vec2(.835,.165))*vec2(1.78,1.);float a=atan(d.y,-d.x),s=.72+.34*sin(T*.55);return c*(1.+smoothstep(.12,.5,l)*(.34*exp(-pow((a-s)/.13,2.))-.07));}
    if(K<3.5){float s=mod(T*.24,2.6)-.4;return c+vec3(1.,.97,.92)*.26*exp(-pow((i.x+i.y*.45-s)/.045,2.))*(.35+l)*(B.x>8.5?smoothstep(.36,.46,i.y):smoothstep(.42,.56,i.x));}
    if(K<4.5)return c;
-   vec2 d=(i-vec2(.466,.515))*vec2(1.78,1.);float f=.62+.22*sin(T*9.)+.16*sin(T*14.7+1.);c+=vec3(1.,.48,.16)*.42*f*exp(-dot(d,d)/.0035);c+=vec3(.55,.25,.10)*.30*f*exp(-dot(d,d)/.05);
-   float m=smoothstep(.12,.40,max(c.r,c.b)-c.g);return c*(1.+m*.30*sin(T*1.1+i.x*11.+i.y*7.));}
+   vec2 d=(i-(B.x>8.5?vec2(.659,.675):vec2(.549,.675)))*vec2(B.x>8.5?.5625:1.78,1.);float f=.62+.22*sin(T*9.)+.16*sin(T*14.7+1.);c+=vec3(1.,.48,.16)*.42*f*exp(-dot(d,d)/.0035);c+=vec3(.55,.25,.10)*.30*f*exp(-dot(d,d)/.05);
+   float m=smoothstep(.12,.40,max(c.r,c.b)-c.g);return c*(1.+m*.16*sin(T*1.1+i.x*11.+i.y*7.));}
   /* l'accueil : le film en couleur, sa version à l'encre là où le pinceau est passé, et le titre par-dessus */
   float grain(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);vec4 h=fract(sin(vec4(dot(i,vec2(12.9,78.2)),dot(i+vec2(1.,0.),vec2(12.9,78.2)),dot(i+vec2(0.,1.),vec2(12.9,78.2)),dot(i+1.,vec2(12.9,78.2))))*43758.5);return mix(mix(h.x,h.y,f.x),mix(h.z,h.w,f.x),f.y);}
   vec3 vue(vec2 u){
@@ -140,7 +140,7 @@
 
   /* une vitre intacte : la même image, sans une fente */
   const plein = g.createBuffer(); let temps = 0;
-  const VENT = { accueil: [1, [8, 9, 10, 11], [8, 9, 10, 11]], ia: [2, [.47, .56, 2, 3], [.40, .55, 2, 3]], web: [3, [8, 9, 10, 11], [9, 10, 11, 12]], ecriture: [4, [.66, .78, 2, 3], [.60, .75, 2, 3]], jeux: [5, [8, 9, 10, 11], [8, 9, 10, 11]] };
+  const VENT = { accueil: [1, [8, 9, 10, 11], [8, 9, 10, 11]], ia: [2, [.47, .56, 2, 3], [.40, .55, 2, 3]], web: [3, [8, 9, 10, 11], [9, 10, 11, 12]], ecriture: [4, [.66, .78, 2, 3], [.60, .75, 2, 3]], jeux: [5, [8, 9, 10, 11], [9, 10, 11, 12]] };
   function vivre(v) { const c = v.vitre.querySelector('canvas'), q = c.vue || [1, 1, .5, .5], n = VENT[v.vitre.dataset.large] || VENT.web, h = matchMedia('(max-aspect-ratio: 1/1)').matches; g.useProgram(verre.p); g.uniform4f(verre.u.Z, ...q); g.uniform4f(verre.u.B, ...n[h ? 2 : 1]); g.uniform1f(verre.u.K, h && n[0] !== 4 && n[0] !== 1 ? (n[0] === 3 ? 3 : 1) : n[0]); g.uniform1f(verre.u.T, temps); }
   function reposer(v, haut) {
     const w = v.vitre.clientWidth, h = v.vitre.clientHeight, S = []; for (const [x, y] of [[0, 0], [w, 0], [0, h], [w, h]]) S.push(x, y, w / 2, h / 2, .5, .5, .5, .5, 999);
