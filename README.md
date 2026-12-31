@@ -28,4 +28,4 @@ Puis ouvrir http://localhost:8000.
 ## Crédits
 
 Textes, histoires, univers et direction : Keogo (Hugo Kingkeomanivong). Code écrit avec Claude.
-Les visuels viennent de mes projets. Les petites gravures (arcs et goûts) sont des dessins originaux faits pour cette page, avec Claude. Les visages d'AEGINS partent du modèle de base de MakeHuman (CC0), retravaillé. Polices IM Fell French Canon et Gelasio, sous licence OFL (voir `polices/`).
+Les visuels viennent de mes projets. Dans `images/ss-jumeaux.webp` (Strategos Senki), le décor est calculé avec des modèles de [0 A.D.](https://play0ad.com), © Wildfire Games : cette image est sous licence CC BY-SA 3.0. Les petites gravures (arcs et goûts) sont des dessins originaux faits pour cette page, avec Claude. Les visages d'AEGINS partent du modèle de base de MakeHuman (CC0), retravaillé. Polices IM Fell French Canon et Gelasio, sous licence OFL (voir `polices/`).
