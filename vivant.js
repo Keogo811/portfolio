@@ -99,3 +99,10 @@
   for (const b of B) b.addEventListener('click', () => { if (qui === b.dataset.bete) return; qui = b.dataset.bete; B.forEach((x) => x.setAttribute('aria-pressed', x === b)); v.classList.remove('la'); v.pause(); im.src = im.src.replace(/bete-[a-z]+\.webp/, `bete-${qui}.webp`); im.alt = nom.textContent = b.textContent; mot.textContent = b.dataset.mot; jouer(); });
   if ('IntersectionObserver' in window) new IntersectionObserver((L) => { vu = L[L.length - 1].isIntersecting; if (vu) jouer(); else v.pause(); }, { rootMargin: '80px 0px' }).observe(S.querySelector('.bete'));
 })();
+
+/* ---------- les généraux de Strategos Senki : celui qu'on choisit prend la parole ---------- */
+(() => {
+  const S = document.getElementById('generaux'); if (!S) return;
+  const im = S.querySelector('.general img'), [nom, titre, dit, mot] = S.querySelectorAll('.general figcaption > *'), B = [...S.querySelectorAll('.portes button')];
+  for (const b of B) b.addEventListener('click', () => { const d = b.dataset; B.forEach(x => x.setAttribute('aria-pressed', x === b)); im.src = im.src.replace(/ss-g-[a-z]+\.webp/, `ss-g-${d.general}.webp`); im.alt = nom.textContent = b.textContent; titre.textContent = d.titre; dit.textContent = d.dit; mot.textContent = d.mot; });
+})();
