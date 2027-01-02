@@ -1,31 +1,33 @@
 # Keogo
 
-Ma page personnelle : https://keogo811.github.io/portfolio/
+**English** · [Français](README.fr.md)
 
-Étudiant en intelligence artificielle, développeur full-stack, à Paris. J'écris et je crée des jeux par passion.
+My personal website: https://keogo811.github.io/portfolio/en/
 
-## Ce qu'il y a dedans
+AI student and full-stack developer in Paris. I write and I make games out of passion.
 
-- `index.html` et `en/index.html` : la page, en français et en anglais
-- `style.css` : la mise en page
-- `encre.js` : l'accueil et son pinceau, les cases qui se peignent, les fleurs, la musique
-- `verre.js` : le miroir brisé, le vent dans les images et les pétales, en WebGL
-- `vivant.js` : les gravures et les extraits animés, les tableaux de Ruins Wrath, la Lycoris radiata
-- `phares.js` : les visuels des trois projets phares
-- `aegins.js` et `aegins/` : les visages d'AEGINS en direct, avec le moteur 3D du projet
-- `kaion.js` et `kaion/` : trois chansons jouées depuis Kaion, la fleur dessinée par le code du projet, et la rive où chaque étamine est un instant de la chanson
-- `guet.js` : « Un, deux, trois », le mini-jeu, filmé dans le moteur de Ruins Wrath
+## What is inside
+
+- `index.html` and `en/index.html`: the page, in French and in English
+- `style.css`: the layout
+- `encre.js`: the home screen and its brush, the panels that paint themselves, the flowers, the music
+- `verre.js`: the broken mirror, the wind in the pictures and the petals, in WebGL
+- `vivant.js`: the engravings and the moving extracts, the Ruins Wrath scenes, the Lycoris radiata
+- `phares.js`: the visuals of the three flagship projects
+- `aegins.js` and `aegins/`: the faces of AEGINS, live, with the project's own 3D engine
+- `kaion.js` and `kaion/`: three songs played from Kaion, the flower drawn by the project's code, and the riverbank where each stamen is an instant of the song
+- `guet.js`: “One, two, three”, the mini-game, filmed in the Ruins Wrath engine
 - `images/`, `video/`, `son/`, `polices/`, `cv/`
 
-Aucun framework, aucune bibliothèque, aucune étape de construction. Sans WebGL, ou si le visiteur a demandé moins d'animations, la page se lit normalement, sans la casse.
+No framework, no library, no build step. Without WebGL, or if the visitor has asked for less motion, the page reads normally, without the shattering.
 
-## La lancer chez soi
+## Run it at home
 
     python -m http.server
 
-Puis ouvrir http://localhost:8000.
+Then open http://localhost:8000.
 
-## Crédits
+## Credits
 
-Textes, histoires, univers et direction : Keogo (Hugo Kingkeomanivong). Code écrit avec Claude.
-Les visuels viennent de mes projets. Dans `images/ss-jumeaux.webp` (Strategos Senki), le décor est calculé avec des modèles de [0 A.D.](https://play0ad.com), © Wildfire Games : cette image est sous licence CC BY-SA 3.0. Les portraits des généraux (`images/ss-g-*`) viennent du jeu ; leurs sources, leurs auteurs et leurs licences, dont CC BY-SA, sont [listés ici](https://github.com/Keogo811/Strategos-Senki/blob/main/jeu/portraits/LISEZMOI.md). Les petites gravures (arcs et goûts) sont des dessins originaux faits pour cette page, avec Claude. Les visages d'AEGINS partent du modèle de base de MakeHuman (CC0), retravaillé. Polices IM Fell French Canon et Gelasio, sous licence OFL (voir `polices/`).
+Texts, stories, worlds and direction: Keogo (Hugo Kingkeomanivong). Code written with Claude.
+The visuals come from my projects. In `images/ss-jumeaux.webp` (Strategos Senki), the scenery is rendered with models from [0 A.D.](https://play0ad.com), © Wildfire Games: this picture is under the CC BY-SA 3.0 licence. The portraits of the generals (`images/ss-g-*`) come from the game; their sources, authors and licences, some of them CC BY-SA, are [listed here](https://github.com/Keogo811/Strategos-Senki/blob/main/jeu/portraits/LISEZMOI.md) (in French). The small engravings (arcs and tastes) are original drawings made for this page, with Claude. The faces of AEGINS start from the MakeHuman base model (CC0), reshaped. Fonts IM Fell French Canon and Gelasio, under the OFL licence (see `polices/`).
